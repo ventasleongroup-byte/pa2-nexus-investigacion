@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Importancia del tema de investigación · Equipo Nexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{height:100%;overflow:hidden;background:#0b1620}
+:root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8}
+#st{position:absolute;left:0;top:0;transform-origin:0 0}
+.card{position:absolute;inset:0;padding:34px 36px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+ background:radial-gradient(120% 80% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%);border:1px solid var(--line);overflow:hidden}
+.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#e8895a,var(--gold),transparent)}
+h2{font:700 30px/1.15 Georgia,serif;letter-spacing:.01em;margin-bottom:8px;color:#fff}
+.rule{height:2px;width:72px;background:var(--gold);margin:12px 0 22px;transform-origin:0 50%}
+p,.sn{font-size:20px;line-height:1.6;color:var(--ink);margin-bottom:16px}
+mark{background:none;color:var(--hl);font-weight:700}
+cite{font-style:normal;color:var(--cite)}
+.w{display:inline-block}
+.tg{display:none}
+#rp{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:99px;border:1px solid #ffffff44;background:#0b162099;color:#fff;font:15px system-ui;cursor:pointer;opacity:.5;z-index:5}
+#rp:hover{opacity:1}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important}}
+/* flip: 3D flap of each word (rotateX) in a cascade */
+.card{perspective:900px}
+.w{opacity:0;transform:rotateX(-100deg);transform-origin:50% 100%}
+.go .w{animation:flip .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*34ms)}
+@keyframes flip{60%{opacity:1}to{opacity:1;transform:none}}
+h2{opacity:0;transform:rotateX(-90deg);transform-origin:0 100%}.go h2{animation:tin3 .8s ease forwards}@keyframes tin3{to{opacity:1;transform:none}}
+.rule{transform:scaleX(0)}.go .rule{animation:rl .8s .4s ease forwards}@keyframes rl{to{transform:none}}
+.go mark{animation:gl 1.2s ease forwards;animation-delay:calc(var(--i)*34ms + 500ms)}@keyframes gl{50%{text-shadow:0 0 14px #f2b880aa}}</style></head><body>
+<div id="st"><div class="card" id="card"><h2>Importancia del tema de investigación</h2><div class="rule"></div><div id="tx"></div></div>
+<button id="rp" aria-label="Repetir animación" title="Repetir">↻</button></div>
+<script>
+var W=600,H=755,V=3;
+var TXT=["El estudio de este tema es importante porque el inventario suele ser uno de los activos más valiosos para una micro, pequeña o mediana empresa (MYPES); sin embargo, es a su vez, uno de los [[menos controlados]]. <<Rivero Sánchez et al. (2026)>> sostienen que la gestión eficiente de las existencias ya no es una mera tarea operativa, sino un [[factor estratégico]] del cual dependen la supervivencia y el desarrollo de una organización <<(p. 17)>>.","Esta afirmación cobra aún mayor relevancia en el Perú, donde las MYPES §0representan el [[86,5 %]] del empleo en el sector privado <<(PRODUCE, 2025)>>. Cuando una MYPE pierde dinero debido a una deficiente planificación de las adquisiciones o a la caducidad de sus productos, no solo están en juego sus beneficios, sino también los puestos de trabajo que sostiene. Por consiguiente, comprender cómo se controla el inventario resulta fundamental para entender la sostenibilidad de la economía nacional."];
+var st=document.getElementById('st'),card=document.getElementById('card'),Q=location.search;
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+var n=0,K=0;
+function parse(s){var out=[],after=0;
+ s.split(/(\[\[|\]\]|<<|>>|§\d)/).forEach(function(t){
+  if(t==='[['){out.push('<mark'+(V===5&&/verificada/.test(s)?' class="ok"':'')+' style="--i:'+n+'">')}
+  else if(t===']]')out.push('</mark>');
+  else if(t==='<<')out.push('<cite>');else if(t==='>>')out.push('</cite>');
+  else if(/^§\d$/.test(t)){out.push('<i class="tg" data-n="'+t[1]+'"></i>');after=1}
+  else t.split(/(\s+)/).forEach(function(w,j){if(!w)return;if(/^\s+$/.test(w)){out.push(' ');return}
+   if(j===0&&out.length>2&&/^<\/(mark|cite)>$/.test(out[out.length-1])){var pm=w.match(/^[^\s\w«»(]+/);if(pm){out[out.length-2]=out[out.length-2].replace('</span>',esc(pm[0])+'</span>');w=w.slice(pm[0].length);if(!w)return}}
+   out.push('<span class="w'+(after?' nm':'')+'" style="--i:'+(n++)+'">'+esc(w)+'</span>');after=0})});
+ return out.join('')}
+function build(){var h='';
+ TXT.forEach(function(p){
+  if(V===2){p.replace(/\. /g,'.\u0001').split('\u0001').forEach(function(sn){h+='<span class="sn" style="--k:'+(K++)+'">'+parse(sn)+'</span>'})}
+  else h+='<p>'+parse(p)+'</p>'});
+ document.getElementById('tx').innerHTML=h}
+function fit(){var s=Math.min(innerWidth/W,innerHeight/H);st.style.width=W+'px';st.style.height=H+'px';
+ st.style.transform='translate('+(innerWidth-W*s)/2+'px,'+(innerHeight-H*s)/2+'px) scale('+s+')'}
+var timers=[];
+function counters(){timers.forEach(clearTimeout);timers=[];
+ if(V!==1)return;
+ document.querySelectorAll('mark .w').forEach(function(el){
+  var t=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',t);
+  if(!/^\d+,\d$/.test(t))return;
+  var end=parseFloat(t.replace(',','.')),i=+el.style.getPropertyValue('--i'),t0=i*38;
+  el.textContent='0,0';
+  timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/900);
+   el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f);else el.textContent=t})()},t0))})}
+function stairs(){if(V!==4)return;
+ var es=document.getElementById('es').children;[].forEach.call(es,function(e){e.classList.remove('on')});
+ timers.forEach(clearTimeout);timers=[];
+ document.querySelectorAll('.tg').forEach(function(g){var w=g.nextElementSibling;if(!w)return;
+  var i=+w.style.getPropertyValue('--i'),k=+g.getAttribute('data-n');
+  timers.push(setTimeout(function(){es[k]&&es[k].classList.add('on')},i*30+250))})}
+function play(){card.classList.remove('go');void card.offsetWidth;card.classList.add('go');counters();stairs()}
+build();fit();addEventListener('resize',fit);
+if(/[?&]end/.test(Q)){card.classList.add('fin');card.classList.add('go');document.querySelectorAll('#es i').forEach(function(e){e.classList.add('on')})}
+else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))play();
+else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.3});io.observe(st)}
+if(/[?&]size/.test(Q)){var tx=document.getElementById('tx'),k=st.getBoundingClientRect().height/H;document.title='NEED='+Math.round((tx.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/k+16+34)}
+document.getElementById('rp').onclick=play;
+</script></body></html>
