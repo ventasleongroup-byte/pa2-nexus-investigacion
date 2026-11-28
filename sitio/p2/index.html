@@ -1,41 +1,58 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Resumen de la problemática · Equipo Nexus</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+<style>*{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0b1620}
-:root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8}
-#st{position:absolute;left:0;top:0;transform-origin:0 0}
-.card{position:absolute;inset:0;padding:34px 36px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
- background:radial-gradient(120% 80% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%);border:1px solid var(--line);overflow:hidden}
-.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#e8895a,var(--gold),transparent)}
-h2{font:700 30px/1.15 Georgia,serif;letter-spacing:.01em;margin-bottom:8px;color:#fff}
-.rule{height:2px;width:72px;background:var(--gold);margin:12px 0 22px;transform-origin:0 50%}
-p,.sn{font-size:20px;line-height:1.6;color:var(--ink);margin-bottom:16px}
+:root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+ background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
+#app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
+#hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
+ background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:#fff;text-align:left;font:700 clamp(20px,3.3vw,30px)/1.15 Georgia,serif;transition:background .25s,border-color .25s}
+#hd:hover{background:#ffffff12;border-color:#d2aa6a88}
+#hd:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);position:relative;transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .25s}
+.chev:before{content:"";position:absolute;left:10px;top:9px;width:9px;height:9px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(45deg)}
+#app:not(.open) .chev{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.open .chev{transform:rotate(180deg);background:#d2aa6a22}
+#stage{position:relative;flex:1;min-height:0;width:100%;max-width:920px;margin:14px auto 0}
+#ill,#bd{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease}
+#ill{display:flex;align-items:center;justify-content:center}
+#ill svg{width:100%;height:100%;max-height:100%}
+.open #ill{opacity:0;transform:scale(.96);pointer-events:none}
+#bd{opacity:0;visibility:hidden;overflow-y:auto;padding:6px 6px 6px 4px;scrollbar-width:thin;scrollbar-color:#22394b transparent}
+.open #bd{opacity:1;visibility:visible}
+#tx{font-size:var(--fs,20px)}
+p,.sn{font-size:1em;line-height:1.6;color:var(--ink);margin-bottom:.8em}
 mark{background:none;color:var(--hl);font-weight:700}
 cite{font-style:normal;color:var(--cite)}
 .w{display:inline-block}
 .tg{display:none}
-#rp{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:99px;border:1px solid #ffffff44;background:#0b162099;color:#fff;font:15px system-ui;cursor:pointer;opacity:.5;z-index:5}
-#rp:hover{opacity:1}
-.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important}}
+.meas .w,.meas .sn{transform:none!important;filter:none!important}
+/* ---- illustrations (play once when visible / when the panel is closed again) ---- */
+svg text{font-family:Georgia,serif}
+.cap{fill:var(--mut);font-size:17px;text-anchor:middle}
+.num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.fin .chev{animation:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
+
 /* curtain: each sentence slides in as a block with a growing gold bar */
-.sn{display:block;position:relative;padding-left:16px;opacity:0;transform:translateX(-26px);clip-path:inset(0 100% 0 0)}
+.sn{display:block;position:relative;padding-left:16px;opacity:0;transform:translateX(-26px)}
 .sn:before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:50% 0}
-.go .sn{animation:cur 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k)*1500ms + 300ms)}
-.go .sn:before{animation:bar .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 300ms)}
-@keyframes cur{to{opacity:1;transform:none;clip-path:inset(0 0 0 0)}}@keyframes bar{to{transform:none}}
-h2{opacity:0;transform:translateX(-30px)}.go h2{animation:tin2 .8s ease forwards}@keyframes tin2{to{opacity:1;transform:none}}
-.rule{transform:scaleX(0)}.go .rule{animation:rl .8s .3s ease forwards}@keyframes rl{to{transform:none}}
+.go .sn{animation:cur 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k)*1500ms + 200ms)}
+.go .sn:before{animation:bar .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 200ms)}
+@keyframes cur{to{opacity:1;transform:none}}@keyframes bar{to{transform:none}}
 mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 96%/0 2px}
-.go mark{animation:sw .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 1000ms)}@keyframes sw{to{background-size:100% 2px}}</style></head><body>
-<div id="st"><div class="card" id="card"><h2>Resumen de la problemática</h2><div class="rule"></div><div id="tx"></div></div>
-<button id="rp" aria-label="Repetir animación" title="Repetir">↻</button></div>
-<script>
-var W=600,H=640,V=2;
-var TXT=["En el Perú, las micro y pequeñas empresas (MYPE) constituyen el 99,1 % del sector empresarial formal y aportan el 20,2 % al PIB nacional; sin embargo, la mayoría gestiona sus inventarios de manera informal, ya sea mediante pequeños cuadernos de registro, sistemas manuales obsoletos o, simplemente, confiando en la memoria. Esta falta de control genera un [[doble problema]]: un §0[[exceso de inventario]] que inmoviliza capital, e ineficiencias que derivan en la [[pérdida de ventas]] y de clientes.","Por consiguiente, este sitio analiza las causas del desequilibrio y explora diversas soluciones, que van desde aplicaciones de software hasta tecnología RFID."];
-var st=document.getElementById('st'),card=document.getElementById('card'),Q=location.search;
+.go mark{animation:sw .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 900ms)}@keyframes sw{to{background-size:100% 2px}}
+
+.rg{stroke-dashoffset:var(--c)}
+.ip .rg{animation:fillr 2.2s cubic-bezier(.3,.7,.2,1) forwards}@keyframes fillr{to{stroke-dashoffset:var(--o)}}</style></head><body>
+<main id="app"><button id="hd" aria-expanded="false" aria-controls="bd"><span>Resumen de la problemática</span><span class="chev" aria-hidden="true"></span></button>
+<div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
+<script>var V=2,TXT=["En el Perú, las micro y pequeñas empresas (MYPE) constituyen el 99,1 % del sector empresarial formal y aportan el 20,2 % al PIB nacional; sin embargo, la mayoría gestiona sus inventarios de manera informal, ya sea mediante pequeños cuadernos de registro, sistemas manuales obsoletos o, simplemente, confiando en la memoria. Esta falta de control genera un [[doble problema]]: un §0[[exceso de inventario]] que inmoviliza capital, e ineficiencias que derivan en la [[pérdida de ventas]] y de clientes.","Por consiguiente, este sitio analiza las causas del desequilibrio y explora diversas soluciones, que van desde aplicaciones de software hasta tecnología RFID."],ILL="<svg viewBox=\"0 0 600 260\" role=\"img\" aria-label=\"99,1 % del sector empresarial formal y 20,2 % del PIB\">\n <g><circle cx=\"170\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"16\"/>\n   <circle class=\"rg\" cx=\"170\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"16\" stroke-linecap=\"round\" transform=\"rotate(-90 170 120)\" stroke-dasharray=\"490.1\" style=\"--c:490.1;--o:4.4\"/>\n   <text class=\"num\" x=\"170\" y=\"134\" data-to=\"99,1\">0</text>\n   <text class=\"cap\" x=\"170\" y=\"238\">sector empresarial formal</text></g><g><circle cx=\"430\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"16\"/>\n   <circle class=\"rg\" cx=\"430\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#e8895a\" stroke-width=\"16\" stroke-linecap=\"round\" transform=\"rotate(-90 430 120)\" stroke-dasharray=\"490.1\" style=\"--c:490.1;--o:391.1\"/>\n   <text class=\"num\" x=\"430\" y=\"134\" data-to=\"20,2\">0</text>\n   <text class=\"cap\" x=\"430\" y=\"238\">PIB nacional</text></g></svg>";
+var app=document.getElementById('app'),hd=document.getElementById('hd'),bd=document.getElementById('bd'),tx=document.getElementById('tx'),Q=location.search;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var n=0,K=0;
 function parse(s){var out=[],after=0;
@@ -43,7 +60,7 @@ function parse(s){var out=[],after=0;
   if(t==='[['){out.push('<mark'+(V===5&&/verificada/.test(s)?' class="ok"':'')+' style="--i:'+n+'">')}
   else if(t===']]')out.push('</mark>');
   else if(t==='<<')out.push('<cite>');else if(t==='>>')out.push('</cite>');
-  else if(/^§\d$/.test(t)){out.push('<i class="tg" data-n="'+t[1]+'"></i>');after=1}
+  else if(/^§\d$/.test(t)){out.push('<i class="tg"></i>');after=1}
   else t.split(/(\s+)/).forEach(function(w,j){if(!w)return;if(/^\s+$/.test(w)){out.push(' ');return}
    if(j===0&&out.length>2&&/^<\/(mark|cite)>$/.test(out[out.length-1])){var pm=w.match(/^[^\s\w«»(]+/);if(pm){out[out.length-2]=out[out.length-2].replace('</span>',esc(pm[0])+'</span>');w=w.slice(pm[0].length);if(!w)return}}
    out.push('<span class="w'+(after?' nm':'')+'" style="--i:'+(n++)+'">'+esc(w)+'</span>');after=0})});
@@ -52,30 +69,29 @@ function build(){var h='';
  TXT.forEach(function(p){
   if(V===2){p.replace(/\. /g,'.\u0001').split('\u0001').forEach(function(sn){h+='<span class="sn" style="--k:'+(K++)+'">'+parse(sn)+'</span>'})}
   else h+='<p>'+parse(p)+'</p>'});
- document.getElementById('tx').innerHTML=h}
-function fit(){var s=Math.min(innerWidth/W,innerHeight/H);st.style.width=W+'px';st.style.height=H+'px';
- st.style.transform='translate('+(innerWidth-W*s)/2+'px,'+(innerHeight-H*s)/2+'px) scale('+s+')'}
+ tx.innerHTML=h;
+ document.getElementById('ill').innerHTML=ILL}
+/* largest text size (22..13 px) that fits the open panel without scrolling */
+function fitText(){var fs=22;app.classList.add('meas');tx.style.setProperty('--fs',fs+'px');
+ while(fs>13&&bd.scrollHeight>bd.clientHeight+1){fs--;tx.style.setProperty('--fs',fs+'px')}app.classList.remove('meas')}
 var timers=[];
 function counters(){timers.forEach(clearTimeout);timers=[];
- if(V!==1)return;
- document.querySelectorAll('mark .w').forEach(function(el){
-  var t=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',t);
-  if(!/^\d+,\d$/.test(t))return;
-  var end=parseFloat(t.replace(',','.')),i=+el.style.getPropertyValue('--i'),t0=i*38;
-  el.textContent='0,0';
-  timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/900);
-   el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f);else el.textContent=t})()},t0))})}
-function stairs(){if(V!==4)return;
- var es=document.getElementById('es').children;[].forEach.call(es,function(e){e.classList.remove('on')});
- timers.forEach(clearTimeout);timers=[];
- document.querySelectorAll('.tg').forEach(function(g){var w=g.nextElementSibling;if(!w)return;
-  var i=+w.style.getPropertyValue('--i'),k=+g.getAttribute('data-n');
-  timers.push(setTimeout(function(){es[k]&&es[k].classList.add('on')},i*30+250))})}
-function play(){card.classList.remove('go');void card.offsetWidth;card.classList.add('go');counters();stairs()}
-build();fit();addEventListener('resize',fit);
-if(/[?&]end/.test(Q)){card.classList.add('fin');card.classList.add('go');document.querySelectorAll('#es i').forEach(function(e){e.classList.add('on')})}
-else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))play();
-else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.3});io.observe(st)}
-if(/[?&]size/.test(Q)){var tx=document.getElementById('tx'),k=st.getBoundingClientRect().height/H;document.title='NEED='+Math.round((tx.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/k+16+34)}
-document.getElementById('rp').onclick=play;
+ document.querySelectorAll('#ill [data-to]').forEach(function(el){
+  var to=el.getAttribute('data-to'),suf=el.getAttribute('data-suf')||' %',end=parseFloat(to.replace(',','.')),dec=/,/.test(to)?1:0;
+  el.textContent='0'+(dec?',0':'')+suf;
+  timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/1800);
+   el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
+function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
+function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
+function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
+ if(o){fitText();wordsPlay()}else{app.classList.remove('go');illPlay()}}
+hd.onclick=function(){setOpen(!app.classList.contains('open'))};
+addEventListener('resize',function(){if(app.classList.contains('open'))fitText()});
+build();
+if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
+else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
+else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))illPlay();
+else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();illPlay()}},{threshold:.3});io.observe(app)}
+if(/[?&]size/.test(Q)){app.classList.add('open');tx.style.setProperty('--fs','20px');bd.style.overflow='visible';
+ var need=hd.offsetHeight+tx.getBoundingClientRect().height+22+20+14+30;document.title='NEED='+Math.round(need)}
 </script></body></html>

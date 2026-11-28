@@ -15,12 +15,11 @@ button{position:absolute;z-index:2;font:600 13px "Segoe UI",system-ui,sans-serif
 <div class="st">
 <video id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-label="Animación de portada: una caja se abre y aparece el título Gestión de inventarios en MYPES"><source src="../../portada/intro.mp4" type="video/mp4"></video>
 <h1 class="sr">Gestión de inventarios y herramientas digitales en las micro y pequeñas empresas (MYPES)</h1>
-<button id="rp" aria-label="Repetir animación" title="Repetir">↻</button>
 <button id="pl" aria-label="Reproducir">▶</button>
 </div>
 <script>
 var v=document.getElementById('v'),pl=document.getElementById('pl');
 function go(){pl.style.display='none';try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){pl.style.display='block'})}catch(e){}}
-document.getElementById('rp').onclick=go;pl.onclick=function(){pl.style.display='none';v.play()};
+pl.onclick=function(){pl.style.display='none';v.play()};
 go();
 </script></body></html>

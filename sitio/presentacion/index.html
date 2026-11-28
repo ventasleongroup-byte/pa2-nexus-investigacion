@@ -175,7 +175,6 @@ body.compact .stage,body.compact .bar{opacity:1}
  <div class="vw"><video id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-hidden="true"><source src="../../portada/intro.mp4" type="video/mp4"></video><div class="veil"></div></div>
  <h1 class="sr">Gestión de inventarios y herramientas digitales en las micro y pequeñas empresas (MYPES)</h1>
  <div class="brand" id="bd"><b>Gestión de <em>inventarios</em> en MYPES</b><span>Equipo Nexus · Herramientas virtuales para el aprendizaje · 2026-2</span></div>
- <button class="rp" id="rp" aria-label="Repetir introducción" title="Repetir introducción">↻</button>
  <button class="skip" id="sk">Saltar introducción</button>
  <button id="pl" aria-label="Reproducir introducción">▶</button>
 </header>
@@ -226,7 +225,7 @@ function compact(){if(document.body.classList.contains('compact'))return;documen
 function intro(){document.body.classList.remove('compact');$('pl').style.display='none';v.poster="../../portada/poster.webp";
  try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){$('pl').style.display='block'})}catch(e){}}
 v.addEventListener('ended',function(){setTimeout(compact,500)});
-$('sk').onclick=compact;$('rp').onclick=intro;$('pl').onclick=function(){$('pl').style.display='none';v.play()};
+$('sk').onclick=compact;$('pl').onclick=function(){$('pl').style.display='none';v.play()};
 function closeMenus(){}
 /* ---------- scene builder ---------- */
 function fig(k,j){var d=IMG[k],f=document.createElement('figure'),n=d.fig;

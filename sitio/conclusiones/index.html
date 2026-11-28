@@ -22,7 +22,6 @@
 .rp{position:absolute;right:6px;top:4px;width:28px;height:28px;border-radius:50%;padding:0;background:transparent;border:1px solid #ffffff40;color:#fff;opacity:.5;font-size:14px}
 .rp:hover{opacity:1}
 </style></head><body>
-<button class="rp" id="rp" aria-label="Repetir animación" title="Repetir">↻</button>
 <span class="tag">Conclusiones</span>
 <h1 id="tt"></h1>
 <div class="row" id="row"></div>
@@ -51,5 +50,5 @@ function play(){T.forEach(clearTimeout);T=[];row.classList.remove('go');$('fin')
  T.push(setTimeout(function(){row.classList.add('go')},120));
  [].forEach.call(row.children,function(k,i){T.push(setTimeout(function(){k.classList.add('on')},500+i*550))});
  T.push(setTimeout(function(){$('fin').classList.add('on')},500+row.children.length*550))}
-$('rp').onclick=play;play();
+play();
 </script></body></html>

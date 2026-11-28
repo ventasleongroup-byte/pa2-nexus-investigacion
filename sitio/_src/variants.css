@@ -1,0 +1,36 @@
+/*V1*/
+/* ink: blur-in word by word */
+.w{opacity:0;filter:blur(4px);transform:translateY(10px)}
+.go .w{animation:ink .75s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*38ms)}
+@keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
+mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 96%/0 2px}
+.go mark{animation:sw .7s ease forwards;animation-delay:calc(var(--i)*38ms + 450ms)}@keyframes sw{to{background-size:100% 2px}}
+/*V2*/
+/* curtain: each sentence slides in as a block with a growing gold bar */
+.sn{display:block;position:relative;padding-left:16px;opacity:0;transform:translateX(-26px)}
+.sn:before{content:"";position:absolute;left:0;top:.2em;bottom:.2em;width:3px;background:var(--gold);transform:scaleY(0);transform-origin:50% 0}
+.go .sn{animation:cur 1s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--k)*1500ms + 200ms)}
+.go .sn:before{animation:bar .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 200ms)}
+@keyframes cur{to{opacity:1;transform:none}}@keyframes bar{to{transform:none}}
+mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 96%/0 2px}
+.go mark{animation:sw .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 900ms)}@keyframes sw{to{background-size:100% 2px}}
+/*V3*/
+/* flip: 3D flap of each word (rotateX) in a cascade */
+#bd{perspective:900px}
+.w{opacity:0;transform:rotateX(-100deg);transform-origin:50% 100%}
+.go .w{animation:flip .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*34ms)}
+@keyframes flip{60%{opacity:1}to{opacity:1;transform:none}}
+.go mark{animation:gl 1.2s ease forwards;animation-delay:calc(var(--i)*34ms + 500ms)}@keyframes gl{50%{text-shadow:0 0 14px #f2b880aa}}
+/*V4*/
+/* stairs: words climb diagonally, authors' names turn gold */
+.w{opacity:0;transform:translate(-16px,24px)}
+.go .w{animation:up .6s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--i)*30ms)}
+@keyframes up{to{opacity:1;transform:none}}
+.w.nm{color:var(--gold);font-weight:700}
+/*V5*/
+/* redaction: bars cover the words and slide away left to right */
+.w{position:relative}
+.w:after{content:"";position:absolute;left:-1px;right:-1px;top:.12em;bottom:.04em;background:#2c4458;transform-origin:100% 50%}
+.go .w:after{animation:rd .5s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--i)*34ms)}
+@keyframes rd{0%{transform:scaleX(1);background:#2c4458}35%{background:var(--gold)}100%{transform:scaleX(0);background:var(--gold)}}
+mark.ok:after{content:" \2713";color:var(--gold);opacity:0}.go mark.ok:after{animation:ck .5s ease forwards;animation-delay:calc(var(--i)*34ms + 1100ms)}@keyframes ck{to{opacity:1}}

@@ -3,60 +3,79 @@
 <title>Portada · Equipo Nexus</title>
 <style>
 /* Fixed 16:9 stage scaled to fit, so phone and PC look the same inside a Sites embed.
-   The video fades into transparency at its edges so the Sites section background image shows around it.
+   The video fades to transparent on all edges (strongest at the bottom) so the Sites section background shows around it.
    Add ?bg to preview with the background image. */
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:transparent}
 body.bg{background:#0b1620 url(../img/fondo_portada.webp) center/cover}
 #st{position:absolute;left:0;top:0;width:1280px;height:720px;transform-origin:0 0;font-family:"Arial Black","Segoe UI Black","Segoe UI",Arial,sans-serif}
-video{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;display:block;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);
- -webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 5%,#000 95%,transparent);mask-composite:intersect}
-.shade{position:absolute;left:0;top:380px;width:1280px;height:340px;background:linear-gradient(rgba(5,8,12,0),rgba(5,8,12,.78));opacity:0;transition:opacity 1s}
+.vid{position:absolute;inset:0;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 58%,transparent 97%);
+ -webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 8%,#000 58%,transparent 97%);mask-composite:intersect}
+video{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;display:block}
+.shade{position:absolute;left:0;top:300px;width:1280px;height:300px;background:linear-gradient(rgba(5,8,12,0),rgba(5,8,12,.6));opacity:0;transition:opacity 1s}
 .on .shade{opacity:1}
-.ti{position:absolute;left:0;top:452px;width:1280px;text-align:center;color:#f6a766;text-transform:uppercase;line-height:1;
- text-shadow:0 1px 0 #cf6b25,0 2px 0 #cf6b25,0 3px 0 #b95a1c,0 4px 0 #b95a1c,0 5px 0 #a24d16,0 6px 0 #a24d16,0 7px 0 #8f4210,0 9px 0 #8f4210,0 18px 24px #000a}
-.ti .l{display:block;opacity:0;transform-origin:50% 0}
+/* title: every letter flies out of the box mouth and lands in place */
+.ti{position:absolute;left:0;top:452px;width:1280px;text-align:center;color:#f6a766;text-transform:uppercase;line-height:1}
+.ti .l{display:block;white-space:nowrap}
 .ti .l1{font-size:66px;letter-spacing:.02em}
 .ti .l2{font-size:128px;line-height:.98;letter-spacing:.015em}
-.on .ti .l{animation:emerge 1.1s cubic-bezier(.2,.8,.2,1) forwards}
-.on .l2{animation-delay:.35s}
-@keyframes emerge{0%{opacity:0;transform:translate(-340px,-300px) scale(.18);filter:blur(8px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;transform:none;filter:blur(0)}}
+.wd{display:inline-block;white-space:nowrap}
+.ch{display:inline-block;opacity:0;
+ text-shadow:0 1px 0 #cf6b25,0 2px 0 #cf6b25,0 3px 0 #b95a1c,0 4px 0 #b95a1c,0 5px 0 #a24d16,0 6px 0 #a24d16,0 7px 0 #8f4210,0 9px 0 #8f4210,0 18px 24px #000a}
+.on .ch{animation:fly 1.15s cubic-bezier(.2,.8,.25,1) forwards;animation-delay:calc(var(--n)*55ms)}
+@keyframes fly{
+ 0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.12);filter:blur(6px)}
+ 12%{opacity:1}
+ 55%{transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28 - 110px)) rotate(calc(var(--r)*.25)) scale(.85);filter:blur(0)}
+ 100%{opacity:1;transform:none;filter:blur(0)}}
 .sub{position:absolute;left:0;top:660px;width:1280px;text-align:center;font:600 30px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:.04em;color:#fff3e6;text-shadow:0 2px 12px #000c;opacity:0}
-.on .sub{animation:fade 1s 1.3s ease forwards}
+.on .sub{animation:fade 1s 2s ease forwards}
 @keyframes fade{to{opacity:1}}
-.ti:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,transparent 40%,#fff9 50%,transparent 60%);background-size:250% 100%;background-position:130% 0;mix-blend-mode:overlay;opacity:0}
-.on .ti:after{animation:glint 1.6s 1.7s ease forwards}
-@keyframes glint{0%{opacity:1;background-position:130% 0}100%{opacity:1;background-position:-30% 0}}
 button{position:absolute;z-index:5;cursor:pointer;border:1px solid #ffffff55;background:#0b1620aa;color:#fff;border-radius:99px}
-#rp{right:14px;top:14px;width:44px;height:44px;font:20px system-ui;opacity:.5}#rp:hover{opacity:1}
 #pl{left:608px;top:328px;width:80px;height:80px;font-size:30px;display:none;background:#d2aa6a;color:#0b1620;border:0}
 .sr{position:absolute;left:-9999px}
-.fin .l,.fin .sub,.fin .shade,.fin .ti:after{animation-duration:.001s!important;animation-delay:0s!important}
-@media (prefers-reduced-motion:reduce){.l,.sub{animation-duration:.001s!important;animation-delay:0s!important}}
+.fin .ch,.fin .sub,.fin .shade{animation-duration:.001s!important;animation-delay:0s!important}
+@media (prefers-reduced-motion:reduce){.ch,.sub{animation-duration:.001s!important;animation-delay:0s!important}}
 </style></head><body>
 <div id="st">
- <video id="v" muted playsinline preload="auto" poster="intro_poster.webp" aria-label="Animación: una caja se abre sobre una banda transportadora en un almacén"><source src="intro_sin_titulo.mp4" type="video/mp4"></video>
- <div class="shade"></div>
+ <div class="vid"><video id="v" muted playsinline preload="auto" poster="intro_poster.webp" aria-label="Animación: una caja se abre sobre una banda transportadora en un almacén"><source src="intro_sin_titulo.mp4" type="video/mp4"></video><div class="shade"></div></div>
  <h1 class="sr">Gestión de inventarios y herramientas digitales en las micro y pequeñas empresas (MYPES)</h1>
- <div class="ti" aria-hidden="true"><span class="l l1">Gestión de inventarios</span><span class="l l2">en MYPES</span></div>
+ <div class="ti" id="ti" aria-hidden="true"><span class="l l1">Gestión de inventarios</span><span class="l l2">en MYPES</span></div>
  <div class="sub" aria-hidden="true">y herramientas digitales en las micro y pequeñas empresas</div>
- <button id="rp" aria-label="Repetir animación" title="Repetir">↻</button>
  <button id="pl" aria-label="Reproducir">▶</button>
 </div>
 <script>
 var st=document.getElementById('st'),v=document.getElementById('v'),pl=document.getElementById('pl'),Q=location.search;
-var TITLE_AT=2.85; /* seconds into the video when the title leaves the box (where the old 3D title appeared) */
+var TITLE_AT=2.85;           /* seconds into the video when the box is open and the letters start to leave it */
+var MOUTH={x:360,y:310};     /* box mouth in the 1280x720 stage (from the last video frame) */
 if(/[?&]bg/.test(Q))document.body.className='bg';
+/* split the title into words and letters (each letter animates on its own) */
+var cnt=0;
+document.querySelectorAll('.ti .l').forEach(function(l){var t=l.textContent;l.textContent='';
+ t.split(' ').forEach(function(w,i){if(i)l.appendChild(document.createTextNode(' '));
+  var wd=document.createElement('span');wd.className='wd';
+  w.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--n',cnt++);wd.appendChild(s)});
+  l.appendChild(wd)})});
 function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='translate('+(innerWidth-1280*s)/2+'px,'+(innerHeight-720*s)/2+'px) scale('+s+')'}
-fit();addEventListener('resize',fit);
+fit();
+/* aim every letter at the box: offset from its final spot to the mouth, plus a little random spin */
+function aim(){var sr=st.getBoundingClientRect(),k=sr.width/1280,seed=7;
+ document.querySelectorAll('.ch').forEach(function(c){c.style.animation='none';var r=c.getBoundingClientRect();
+  var cx=(r.left-sr.left+r.width/2)/k,cy=(r.top-sr.top+r.height/2)/k;
+  seed=(seed*9301+49297)%233280;var rnd=seed/233280;
+  c.style.setProperty('--dx',(MOUTH.x-cx).toFixed(0)+'px');c.style.setProperty('--dy',(MOUTH.y-cy).toFixed(0)+'px');
+  c.style.setProperty('--r',((rnd-.5)*150).toFixed(0)+'deg');c.style.animation=''})}
+fit();aim();
+addEventListener('resize',function(){fit()});
 var shown=false;
 function showTitle(){if(shown)return;shown=true;st.classList.add('on')}
 function tick(){if(v.currentTime>=TITLE_AT||v.ended)showTitle();else if(!shown)requestAnimationFrame(tick)}
 function play(){pl.style.display='none';st.classList.remove('on');shown=false;void st.offsetWidth;
  try{v.currentTime=0;var p=v.play();if(p&&p.catch)p.catch(function(){pl.style.display='block'})}catch(e){}
  requestAnimationFrame(tick)}
-document.getElementById('rp').onclick=play;pl.onclick=play;
+pl.onclick=play;
 v.addEventListener('ended',showTitle);
 if(/[?&]end/.test(Q)){st.classList.add('fin');v.addEventListener('loadedmetadata',function(){v.currentTime=v.duration});showTitle()}
 else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))play();

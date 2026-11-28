@@ -1,40 +1,58 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Limitaciones del equipo · Equipo Nexus</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
+<style>*{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0b1620}
-:root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8}
-#st{position:absolute;left:0;top:0;transform-origin:0 0}
-.card{position:absolute;inset:0;padding:34px 36px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
- background:radial-gradient(120% 80% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%);border:1px solid var(--line);overflow:hidden}
-.card:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#e8895a,var(--gold),transparent)}
-h2{font:700 30px/1.15 Georgia,serif;letter-spacing:.01em;margin-bottom:8px;color:#fff}
-.rule{height:2px;width:72px;background:var(--gold);margin:12px 0 22px;transform-origin:0 50%}
-p,.sn{font-size:20px;line-height:1.6;color:var(--ink);margin-bottom:16px}
+:root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+ background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
+#app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
+#hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
+ background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:#fff;text-align:left;font:700 clamp(20px,3.3vw,30px)/1.15 Georgia,serif;transition:background .25s,border-color .25s}
+#hd:hover{background:#ffffff12;border-color:#d2aa6a88}
+#hd:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.chev{flex:none;width:34px;height:34px;border-radius:50%;border:1.5px solid var(--gold);position:relative;transition:transform .45s cubic-bezier(.3,1.2,.4,1),background .25s}
+.chev:before{content:"";position:absolute;left:10px;top:9px;width:9px;height:9px;border-right:2.5px solid var(--gold);border-bottom:2.5px solid var(--gold);transform:rotate(45deg)}
+#app:not(.open) .chev{animation:bob 1.8s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(4px)}}
+.open .chev{transform:rotate(180deg);background:#d2aa6a22}
+#stage{position:relative;flex:1;min-height:0;width:100%;max-width:920px;margin:14px auto 0}
+#ill,#bd{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease}
+#ill{display:flex;align-items:center;justify-content:center}
+#ill svg{width:100%;height:100%;max-height:100%}
+.open #ill{opacity:0;transform:scale(.96);pointer-events:none}
+#bd{opacity:0;visibility:hidden;overflow-y:auto;padding:6px 6px 6px 4px;scrollbar-width:thin;scrollbar-color:#22394b transparent}
+.open #bd{opacity:1;visibility:visible}
+#tx{font-size:var(--fs,20px)}
+p,.sn{font-size:1em;line-height:1.6;color:var(--ink);margin-bottom:.8em}
 mark{background:none;color:var(--hl);font-weight:700}
 cite{font-style:normal;color:var(--cite)}
 .w{display:inline-block}
 .tg{display:none}
-#rp{position:absolute;right:12px;top:12px;width:32px;height:32px;border-radius:99px;border:1px solid #ffffff44;background:#0b162099;color:#fff;font:15px system-ui;cursor:pointer;opacity:.5;z-index:5}
-#rp:hover{opacity:1}
-.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important}}
+.meas .w,.meas .sn{transform:none!important;filter:none!important}
+/* ---- illustrations (play once when visible / when the panel is closed again) ---- */
+svg text{font-family:Georgia,serif}
+.cap{fill:var(--mut);font-size:17px;text-anchor:middle}
+.num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.fin .chev{animation:none!important}
+@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
+
 /* redaction: bars cover the words and slide away left to right */
 .w{position:relative}
 .w:after{content:"";position:absolute;left:-1px;right:-1px;top:.12em;bottom:.04em;background:#2c4458;transform-origin:100% 50%}
 .go .w:after{animation:rd .5s cubic-bezier(.7,0,.2,1) forwards;animation-delay:calc(var(--i)*34ms)}
 @keyframes rd{0%{transform:scaleX(1);background:#2c4458}35%{background:var(--gold)}100%{transform:scaleX(0);background:var(--gold)}}
-h2{position:relative;display:inline-block}h2:after{content:"";position:absolute;inset:0;background:#2c4458;transform-origin:100% 50%}
-.go h2:after{animation:rd .7s ease forwards}
-.rule{transform:scaleX(0)}.go .rule{animation:rl .8s .5s ease forwards}@keyframes rl{to{transform:none}}
-mark.ok:after{content:" \2713";color:var(--gold);opacity:0}.go mark.ok:after{animation:ck .5s ease forwards;animation-delay:calc(var(--i)*34ms + 1100ms)}@keyframes ck{to{opacity:1}}</style></head><body>
-<div id="st"><div class="card" id="card"><h2>Limitaciones del equipo</h2><div class="rule"></div><div id="tx"></div></div>
-<button id="rp" aria-label="Repetir animación" title="Repetir">↻</button></div>
-<script>
-var W=600,H=665,V=5;
-var TXT=["Este trabajo presenta ciertas limitaciones que cabe señalar. En primer lugar, §0se basa en una [[revisión bibliográfica]] y no en trabajo de campo; el equipo no analizó directamente los registros de ninguna micro, pequeña o mediana empresa (MYPES). En segundo lugar, algunas fuentes provienen de contextos diversos —como un informe del Ministerio de Economía, Industria y Comercio de Costa Rica o un estudio realizado en una cadena minorista extranjera—, lo que implica que sus hallazgos deben interpretarse con cautela antes de aplicarlos al contexto peruano.","Por último, el equipo trabajó de forma remota y bajo estrictas limitaciones de tiempo, lo que obligó a centrarse en fuentes de fácil acceso. No obstante, [[cada referencia ha sido verificada]] con su documento original."];
-var st=document.getElementById('st'),card=document.getElementById('card'),Q=location.search;
+mark.ok:after{content:" \2713";color:var(--gold);opacity:0}.go mark.ok:after{animation:ck .5s ease forwards;animation-delay:calc(var(--i)*34ms + 1100ms)}@keyframes ck{to{opacity:1}}
+
+.ck{stroke-dasharray:1;stroke-dashoffset:1}
+.ip .ck{animation:draw .45s ease forwards;animation-delay:calc(var(--i)*.9s + .45s)}@keyframes draw{to{stroke-dashoffset:0}}
+.ip .mag{animation:mag 4.6s ease-in-out forwards}
+@keyframes mag{0%,8%{transform:translate(0,0)}20%,28%{transform:translate(-24px,36px)}40%,48%{transform:translate(0,72px)}60%,68%{transform:translate(-24px,108px)}80%,100%{transform:translate(0,144px)}}</style></head><body>
+<main id="app"><button id="hd" aria-expanded="false" aria-controls="bd"><span>Limitaciones del equipo</span><span class="chev" aria-hidden="true"></span></button>
+<div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
+<script>var V=5,TXT=["Este trabajo presenta ciertas limitaciones que cabe señalar. En primer lugar, §0se basa en una [[revisión bibliográfica]] y no en trabajo de campo; el equipo no analizó directamente los registros de ninguna micro, pequeña o mediana empresa (MYPES). En segundo lugar, algunas fuentes provienen de contextos diversos —como un informe del Ministerio de Economía, Industria y Comercio de Costa Rica o un estudio realizado en una cadena minorista extranjera—, lo que implica que sus hallazgos deben interpretarse con cautela antes de aplicarlos al contexto peruano.","Por último, el equipo trabajó de forma remota y bajo estrictas limitaciones de tiempo, lo que obligó a centrarse en fuentes de fácil acceso. No obstante, [[cada referencia ha sido verificada]] con su documento original."],ILL="<svg viewBox=\"0 0 600 260\" role=\"img\" aria-label=\"Documento revisado línea por línea\"><rect x=\"180\" y=\"14\" width=\"240\" height=\"232\" rx=\"10\" fill=\"#122433\" stroke=\"#7ea2bb\" stroke-width=\"2\"/><rect x=\"204\" y=\"50\" width=\"170\" height=\"9\" rx=\"4.5\" fill=\"#22394b\"/>\n     <path class=\"ck\" d=\"M386 55l7 7l14 -15\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" style=\"--i:0\"/><rect x=\"204\" y=\"86\" width=\"140\" height=\"9\" rx=\"4.5\" fill=\"#22394b\"/>\n     <path class=\"ck\" d=\"M386 91l7 7l14 -15\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" style=\"--i:1\"/><rect x=\"204\" y=\"122\" width=\"170\" height=\"9\" rx=\"4.5\" fill=\"#22394b\"/>\n     <path class=\"ck\" d=\"M386 127l7 7l14 -15\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" style=\"--i:2\"/><rect x=\"204\" y=\"158\" width=\"120\" height=\"9\" rx=\"4.5\" fill=\"#22394b\"/>\n     <path class=\"ck\" d=\"M386 163l7 7l14 -15\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" style=\"--i:3\"/><rect x=\"204\" y=\"194\" width=\"150\" height=\"9\" rx=\"4.5\" fill=\"#22394b\"/>\n     <path class=\"ck\" d=\"M386 199l7 7l14 -15\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\" pathLength=\"1\" style=\"--i:4\"/><g class=\"mag\"><circle cx=\"330\" cy=\"40\" r=\"26\" fill=\"#0b162055\" stroke=\"#d2aa6a\" stroke-width=\"5\"/><path d=\"M349 59l22 22\" stroke=\"#d2aa6a\" stroke-width=\"7\" stroke-linecap=\"round\"/></g></svg>";
+var app=document.getElementById('app'),hd=document.getElementById('hd'),bd=document.getElementById('bd'),tx=document.getElementById('tx'),Q=location.search;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var n=0,K=0;
 function parse(s){var out=[],after=0;
@@ -42,7 +60,7 @@ function parse(s){var out=[],after=0;
   if(t==='[['){out.push('<mark'+(V===5&&/verificada/.test(s)?' class="ok"':'')+' style="--i:'+n+'">')}
   else if(t===']]')out.push('</mark>');
   else if(t==='<<')out.push('<cite>');else if(t==='>>')out.push('</cite>');
-  else if(/^§\d$/.test(t)){out.push('<i class="tg" data-n="'+t[1]+'"></i>');after=1}
+  else if(/^§\d$/.test(t)){out.push('<i class="tg"></i>');after=1}
   else t.split(/(\s+)/).forEach(function(w,j){if(!w)return;if(/^\s+$/.test(w)){out.push(' ');return}
    if(j===0&&out.length>2&&/^<\/(mark|cite)>$/.test(out[out.length-1])){var pm=w.match(/^[^\s\w«»(]+/);if(pm){out[out.length-2]=out[out.length-2].replace('</span>',esc(pm[0])+'</span>');w=w.slice(pm[0].length);if(!w)return}}
    out.push('<span class="w'+(after?' nm':'')+'" style="--i:'+(n++)+'">'+esc(w)+'</span>');after=0})});
@@ -51,30 +69,29 @@ function build(){var h='';
  TXT.forEach(function(p){
   if(V===2){p.replace(/\. /g,'.\u0001').split('\u0001').forEach(function(sn){h+='<span class="sn" style="--k:'+(K++)+'">'+parse(sn)+'</span>'})}
   else h+='<p>'+parse(p)+'</p>'});
- document.getElementById('tx').innerHTML=h}
-function fit(){var s=Math.min(innerWidth/W,innerHeight/H);st.style.width=W+'px';st.style.height=H+'px';
- st.style.transform='translate('+(innerWidth-W*s)/2+'px,'+(innerHeight-H*s)/2+'px) scale('+s+')'}
+ tx.innerHTML=h;
+ document.getElementById('ill').innerHTML=ILL}
+/* largest text size (22..13 px) that fits the open panel without scrolling */
+function fitText(){var fs=22;app.classList.add('meas');tx.style.setProperty('--fs',fs+'px');
+ while(fs>13&&bd.scrollHeight>bd.clientHeight+1){fs--;tx.style.setProperty('--fs',fs+'px')}app.classList.remove('meas')}
 var timers=[];
 function counters(){timers.forEach(clearTimeout);timers=[];
- if(V!==1)return;
- document.querySelectorAll('mark .w').forEach(function(el){
-  var t=el.getAttribute('data-t')||el.textContent;el.setAttribute('data-t',t);
-  if(!/^\d+,\d$/.test(t))return;
-  var end=parseFloat(t.replace(',','.')),i=+el.style.getPropertyValue('--i'),t0=i*38;
-  el.textContent='0,0';
-  timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/900);
-   el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f);else el.textContent=t})()},t0))})}
-function stairs(){if(V!==4)return;
- var es=document.getElementById('es').children;[].forEach.call(es,function(e){e.classList.remove('on')});
- timers.forEach(clearTimeout);timers=[];
- document.querySelectorAll('.tg').forEach(function(g){var w=g.nextElementSibling;if(!w)return;
-  var i=+w.style.getPropertyValue('--i'),k=+g.getAttribute('data-n');
-  timers.push(setTimeout(function(){es[k]&&es[k].classList.add('on')},i*30+250))})}
-function play(){card.classList.remove('go');void card.offsetWidth;card.classList.add('go');counters();stairs()}
-build();fit();addEventListener('resize',fit);
-if(/[?&]end/.test(Q)){card.classList.add('fin');card.classList.add('go');document.querySelectorAll('#es i').forEach(function(e){e.classList.add('on')})}
-else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))play();
-else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();play()}},{threshold:.3});io.observe(st)}
-if(/[?&]size/.test(Q)){var tx=document.getElementById('tx'),k=st.getBoundingClientRect().height/H;document.title='NEED='+Math.round((tx.getBoundingClientRect().bottom-st.getBoundingClientRect().top)/k+16+34)}
-document.getElementById('rp').onclick=play;
+ document.querySelectorAll('#ill [data-to]').forEach(function(el){
+  var to=el.getAttribute('data-to'),suf=el.getAttribute('data-suf')||' %',end=parseFloat(to.replace(',','.')),dec=/,/.test(to)?1:0;
+  el.textContent='0'+(dec?',0':'')+suf;
+  timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/1800);
+   el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
+function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
+function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
+function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
+ if(o){fitText();wordsPlay()}else{app.classList.remove('go');illPlay()}}
+hd.onclick=function(){setOpen(!app.classList.contains('open'))};
+addEventListener('resize',function(){if(app.classList.contains('open'))fitText()});
+build();
+if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
+else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
+else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))illPlay();
+else{var io=new IntersectionObserver(function(e){if(e[0].isIntersecting){io.disconnect();illPlay()}},{threshold:.3});io.observe(app)}
+if(/[?&]size/.test(Q)){app.classList.add('open');tx.style.setProperty('--fs','20px');bd.style.overflow='visible';
+ var need=hd.offsetHeight+tx.getBoundingClientRect().height+22+20+14+30;document.title='NEED='+Math.round(need)}
 </script></body></html>
