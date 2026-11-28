@@ -17,18 +17,23 @@ video{position:absolute;inset:0;width:1280px;height:720px;object-fit:cover;displ
 .shade{position:absolute;left:0;top:300px;width:1280px;height:300px;background:linear-gradient(rgba(5,8,12,0),rgba(5,8,12,.6));opacity:0;transition:opacity 1s}
 .on .shade{opacity:1}
 /* title: every letter flies out of the box mouth and lands in place */
-.ti{position:absolute;left:0;top:452px;width:1280px;text-align:center;color:#f6a766;text-transform:uppercase;line-height:1}
+.ti{position:absolute;left:0;top:452px;width:1280px;text-align:center;color:#d9a566;text-transform:uppercase;line-height:1}
 .ti .l{display:block;white-space:nowrap}
-.ti .l1{font-size:66px;letter-spacing:.02em}
-.ti .l2{font-size:128px;line-height:.98;letter-spacing:.015em}
+.ti .l1{font-size:66px;letter-spacing:.03em}
+.ti .l2{font-size:128px;line-height:.98;letter-spacing:.02em}
 .wd{display:inline-block;white-space:nowrap}
-.ch{display:inline-block;opacity:0;
- text-shadow:0 1px 0 #cf6b25,0 2px 0 #cf6b25,0 3px 0 #b95a1c,0 4px 0 #b95a1c,0 5px 0 #a24d16,0 6px 0 #a24d16,0 7px 0 #8f4210,0 9px 0 #8f4210,0 18px 24px #000a}
-.on .ch{animation:fly 1.15s cubic-bezier(.2,.8,.25,1) forwards;animation-delay:calc(var(--n)*55ms)}
+/* cardboard-cut letters: kraft face with corrugation, darker cardboard edge, tape-coloured rim light */
+.ch{display:inline-block;position:relative;opacity:0;color:#d9a566;
+ text-shadow:-1px -1px 0 #f0cf9a,0 1px 0 #a9743a,0 2px 0 #a06c34,0 3px 0 #96622d,0 4px 0 #8a5827,0 5px 0 #7e4f22,0 6px 0 #72461e,0 8px 0 #66401b,0 16px 22px #000b}
+.ch:after{content:attr(data-c);position:absolute;left:0;top:0;text-shadow:none;color:transparent;
+ background:repeating-linear-gradient(0deg,#0000 0 5px,#0000001f 5px 6px),linear-gradient(180deg,#ffffff40,#0000 45%,#00000026);
+ -webkit-background-clip:text;background-clip:text}
+.on .ch{animation:fly 1.25s cubic-bezier(.2,.8,.25,1) forwards;animation-delay:calc(var(--n)*55ms)}
 @keyframes fly{
  0%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.12);filter:blur(6px)}
  12%{opacity:1}
- 55%{transform:translate(calc(var(--dx)*.28),calc(var(--dy)*.28 - 110px)) rotate(calc(var(--r)*.25)) scale(.85);filter:blur(0)}
+ 52%{transform:translate(calc(var(--dx)*.26),calc(var(--dy)*.26 - 110px)) rotate(calc(var(--r)*.25)) scale(.85);filter:blur(0)}
+ 80%{transform:translateY(5px) scale(1.04,.93);filter:blur(0)}
  100%{opacity:1;transform:none;filter:blur(0)}}
 .sub{position:absolute;left:0;top:660px;width:1280px;text-align:center;font:600 30px "Segoe UI",system-ui,Arial,sans-serif;letter-spacing:.04em;color:#fff3e6;text-shadow:0 2px 12px #000c;opacity:0}
 .on .sub{animation:fade 1s 2s ease forwards}
@@ -56,7 +61,7 @@ var cnt=0;
 document.querySelectorAll('.ti .l').forEach(function(l){var t=l.textContent;l.textContent='';
  t.split(' ').forEach(function(w,i){if(i)l.appendChild(document.createTextNode(' '));
   var wd=document.createElement('span');wd.className='wd';
-  w.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;s.style.setProperty('--n',cnt++);wd.appendChild(s)});
+  w.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;s.setAttribute('data-c',c);s.style.setProperty('--n',cnt++);wd.appendChild(s)});
   l.appendChild(wd)})});
 function fit(){var s=Math.min(innerWidth/1280,innerHeight/720);st.style.transform='translate('+(innerWidth-1280*s)/2+'px,'+(innerHeight-720*s)/2+'px) scale('+s+')'}
 fit();

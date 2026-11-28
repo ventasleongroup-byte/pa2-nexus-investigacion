@@ -30,11 +30,35 @@ function counters(){timers.forEach(clearTimeout);timers=[];
    el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
 function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
 function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
+/* ---- pixel-art box on the toggle: waits, grabs the edge and pulls the panel down, then vanishes ---- */
+var kid=document.createElement('div');kid.id='kid';kid.className='sit';
+(function(){var M=['oooooooooooo','ollllttllllo','oaaaattaaaao','oaaaattaaaao','oaaaaaaaaaao','oaaaaaaaaaao','oaaaaddaaaao','oaaaaaaaaaao','oddddddddddo','oooooooooooo','..oo....oo..'],
+ C={o:'#7a3a1c',a:'#e8895a',l:'#f6b684',d:'#c4683a',t:'#e9c98d'},r='<svg viewBox="-2 -6 16 19"><g class="arms"><rect x="-1" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="12" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="-1" y="-6" width="2" height="1" fill="#f6b684"/><rect x="11" y="-6" width="2" height="1" fill="#f6b684"/></g><g class="kb">';
+ M.forEach(function(row,y){for(var x=0;x<12;x++){var c=row[x];if(c!=='.')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+C[c]+'"/>'}});
+ r+='<g class="ey"><rect x="3" y="4" width="2" height="2" fill="#1a1209"/><rect x="7" y="4" width="2" height="2" fill="#1a1209"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="7" y="4" width="1" height="1" fill="#fff"/></g></g></svg>';
+ kid.innerHTML=r})();
+app.appendChild(kid);
+var ver=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rel(el){var a=app.getBoundingClientRect(),b=el.getBoundingClientRect();return{l:b.left-a.left,t:b.top-a.top,w:b.width,h:b.height}}
+function sitPos(){var c=rel(document.querySelector('.chev'));return{x:c.l+c.w/2-24,y:c.t-57+8}}
+function place(x,y,s,o){kid.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s+')';kid.style.opacity=o}
+function kidSit(){var p=sitPos();kid.className='sit';place(p.x,p.y,1,1)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function run(d,f,done){var my=++ver,a=performance.now();(function s(n){if(my!==ver)return;var k=Math.min(1,(n-a)/d);f(k);if(k<1)requestAnimationFrame(s);else if(done)done()})(a)}
+function openAnim(){var st=document.getElementById('stage'),s0=sitPos(),sr=rel(st),hx=sr.l+sr.w-64,hy=sr.t;
+ bd.style.clipPath='inset(0 0 100% 0)';
+ run(300,function(k){kid.className='sit';place(s0.x+(hx-s0.x)*k,s0.y+(hy-s0.y)*k-34*Math.sin(Math.PI*k),1,1)},function(){
+  kid.className='hang';wordsPlay();
+  run(1000,function(k){var p=ease(k);bd.style.clipPath='inset(0 0 '+((1-p)*100).toFixed(1)+'% 0)';place(hx,hy+p*(sr.h-20),1,1)},function(){
+   bd.style.clipPath='';run(220,function(k){place(hx,hy+sr.h-20,1-k,1-k)},function(){kid.style.opacity=0})})})}
+function closeAnim(){var p=sitPos();kid.className='sit';
+ run(420,function(k){var b=1+.25*Math.sin(Math.PI*k);place(p.x,p.y+(1-ease(k))*30,Math.min(1,.2+k*1.2)*b/(b>1.05?1.05:1),k<.15?k/.15:1)},function(){kidSit()})}
 function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
- if(o){fitText();wordsPlay()}else{app.classList.remove('go');illPlay()}}
+ if(o){fitText();if(rm||app.classList.contains('fin')){ver++;bd.style.clipPath='';kid.style.opacity=0;wordsPlay()}else openAnim()}
+ else{app.classList.remove('go');bd.style.clipPath='';illPlay();if(rm||app.classList.contains('fin')){ver++;kidSit()}else closeAnim()}}
 hd.onclick=function(){setOpen(!app.classList.contains('open'))};
-addEventListener('resize',function(){if(app.classList.contains('open'))fitText()});
-build();
+addEventListener('resize',function(){if(app.classList.contains('open'))fitText();else{ver++;kidSit()}});
+build();kidSit();addEventListener('load',function(){if(!app.classList.contains('open')&&!/[?&]end/.test(Q)){ver++;kidSit()}});
 if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
 else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
 else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))illPlay();

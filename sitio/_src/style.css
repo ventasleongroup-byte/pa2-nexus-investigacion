@@ -1,7 +1,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0b1620}
 :root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
-#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
  background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
 #app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
@@ -31,6 +31,18 @@ cite{font-style:normal;color:var(--cite)}
 svg text{font-family:Georgia,serif}
 .cap{fill:var(--mut);font-size:17px;text-anchor:middle}
 .num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
-.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .fin .chev{animation:none!important}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
+
+/* pixel-art box that waits on the toggle button, grabs the edge and pulls the panel down */
+#kid{position:absolute;left:0;top:0;width:48px;height:57px;pointer-events:none;z-index:6;will-change:transform}
+#kid svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;overflow:visible}
+#kid .arms{display:none}#kid.hang .arms{display:inline}
+#kid .kb{transform-box:fill-box;transform-origin:50% 100%}
+#kid.sit .kb{animation:idle 2.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96)}}
+#kid .ey{transform-box:fill-box;transform-origin:50% 50%;animation:kb 3.8s ease-in-out infinite}
+@keyframes kb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#kid.hang .kb{animation:sway .5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}

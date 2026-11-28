@@ -4,7 +4,7 @@
 <style>*{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0b1620}
 :root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
-#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
  background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
 #app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
@@ -34,9 +34,21 @@ cite{font-style:normal;color:var(--cite)}
 svg text{font-family:Georgia,serif}
 .cap{fill:var(--mut);font-size:17px;text-anchor:middle}
 .num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
-.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .fin .chev{animation:none!important}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
+
+/* pixel-art box that waits on the toggle button, grabs the edge and pulls the panel down */
+#kid{position:absolute;left:0;top:0;width:48px;height:57px;pointer-events:none;z-index:6;will-change:transform}
+#kid svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;overflow:visible}
+#kid .arms{display:none}#kid.hang .arms{display:inline}
+#kid .kb{transform-box:fill-box;transform-origin:50% 100%}
+#kid.sit .kb{animation:idle 2.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96)}}
+#kid .ey{transform-box:fill-box;transform-origin:50% 50%;animation:kb 3.8s ease-in-out infinite}
+@keyframes kb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#kid.hang .kb{animation:sway .5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}
 
 /* stairs: words climb diagonally, authors' names turn gold */
 .w{opacity:0;transform:translate(-16px,24px)}
@@ -44,12 +56,18 @@ svg text{font-family:Georgia,serif}
 @keyframes up{to{opacity:1;transform:none}}
 .w.nm{color:var(--gold);font-weight:700}
 
-.st{transform:scaleY(0);opacity:0}
-.ip .st{animation:rise .8s cubic-bezier(.2,.9,.3,1.1) forwards;animation-delay:calc(var(--i)*.55s + .2s)}
-@keyframes rise{to{transform:none;opacity:1}}</style></head><body>
+.bl{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.open #ill *{animation-play-state:paused!important}
+#ill svg{overflow:visible}
+@keyframes bob{50%{transform:translateY(-1.8px)}}
+.bb{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.sub4{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
+.hx{animation:hx 10s linear infinite}.hy{animation:hy 10s linear infinite}.hs{animation:hs 10s linear infinite}
+@keyframes hx{0%{transform:translateX(0)}10%{transform:translateX(0)}19%{transform:translateX(135px)}27%{transform:translateX(135px)}36%{transform:translateX(270px)}44%{transform:translateX(270px)}53%{transform:translateX(405px)}72%{transform:translateX(405px)}86%{transform:translateX(0)}100%{transform:translateX(0)}}@keyframes hy{0%,10%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}14.5%{transform:translateY(-90px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}19%{transform:translateY(-42px)}27%{transform:translateY(-42px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}31.5%{transform:translateY(-132px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}36%{transform:translateY(-84px)}44%{transform:translateY(-84px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}48.5%{transform:translateY(-174px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}53%{transform:translateY(-126px)}72%{transform:translateY(-126px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}79%{transform:translateY(-188px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}86%{transform:translateY(0)}100%{transform:translateY(0)}}@keyframes hs{0%{transform:scale(1,1)}8.5%{transform:scale(1.1,.86)}11%{transform:scale(.94,1.08)}19%{transform:scale(1.12,.84)}21%{transform:scale(1,1)}25.5%{transform:scale(1.1,.86)}28%{transform:scale(.94,1.08)}36%{transform:scale(1.12,.84)}38%{transform:scale(1,1)}42.5%{transform:scale(1.1,.86)}45%{transform:scale(.94,1.08)}53%{transform:scale(1.12,.84)}55%{transform:scale(1,1)}70.5%{transform:scale(1.1,.86)}73%{transform:scale(.94,1.08)}86%{transform:scale(1.12,.84)}88%{transform:scale(1,1)}100%{transform:scale(1,1)}}</style></head><body>
 <main id="app"><button id="hd" aria-expanded="false" aria-controls="bd"><span>Arquitectura del sitio</span><span class="chev" aria-hidden="true"></span></button>
 <div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
-<script>var V=4,TXT=["Esta sección representa una parte del recorrido desde el problema hasta la solución, y abarca cuatro temas que conforman una «[[escala de madurez digital]]» (Figura 2). En el apartado «Contenido académico», §0Natali analiza el estado inicial, la fiabilidad de los registros, sin el cual no es posible realizar un trabajo significativo; §1Fabio explica cómo la clasificación ABC ayuda a identificar los activos que requieren una gestión adecuada; §2Marghiory demuestra por qué una base de datos compartida, que abarca desde niveles básicos hasta avanzados, constituye el primer paso idóneo hacia la digitalización; y §3Franluis presenta la etapa: software basado en la nube, códigos de barras y tecnología RFID.","Asimismo, la sección titulada «Aprendizaje colaborativo» aborda el proceso de trabajo en equipo; «Resultados» resume la respuesta de cada integrante ante el problema; y «Autoría» identifica a los creadores del trabajo."],ILL="<svg viewBox=\"0 0 600 260\" role=\"img\" aria-label=\"Escala de madurez digital: Natali, Fabio, Marghiory y Franluis\"><g class=\"st\" style=\"--i:0;transform-origin:112px 226px\"><rect x=\"60\" y=\"176\" width=\"104\" height=\"50\" rx=\"3\" fill=\"#2c4458\" stroke=\"#d2aa6a\" stroke-width=\"1.5\" opacity=\"0.55\"/>\n     <text class=\"cap\" x=\"112\" y=\"166\" style=\"fill:#ecefe9;font-size:19px;font-weight:700\">Natali</text></g><g class=\"st\" style=\"--i:1;transform-origin:232px 226px\"><rect x=\"180\" y=\"131\" width=\"104\" height=\"95\" rx=\"3\" fill=\"#2c4458\" stroke=\"#d2aa6a\" stroke-width=\"1.5\" opacity=\"0.70\"/>\n     <text class=\"cap\" x=\"232\" y=\"121\" style=\"fill:#ecefe9;font-size:19px;font-weight:700\">Fabio</text></g><g class=\"st\" style=\"--i:2;transform-origin:352px 226px\"><rect x=\"300\" y=\"86\" width=\"104\" height=\"140\" rx=\"3\" fill=\"#2c4458\" stroke=\"#d2aa6a\" stroke-width=\"1.5\" opacity=\"0.85\"/>\n     <text class=\"cap\" x=\"352\" y=\"76\" style=\"fill:#ecefe9;font-size:19px;font-weight:700\">Marghiory</text></g><g class=\"st\" style=\"--i:3;transform-origin:472px 226px\"><rect x=\"420\" y=\"41\" width=\"104\" height=\"185\" rx=\"3\" fill=\"#d2aa6a\" stroke=\"#d2aa6a\" stroke-width=\"1.5\" opacity=\"1.00\"/>\n     <text class=\"cap\" x=\"472\" y=\"31\" style=\"fill:#ecefe9;font-size:19px;font-weight:700\">Franluis</text></g><path d=\"M40 226H560\" stroke=\"#7ea2bb\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>";
+<script>var V=4,TXT=["Esta sección representa una parte del recorrido desde el problema hasta la solución, y abarca cuatro temas que conforman una «[[escala de madurez digital]]» (Figura 2). En el apartado «Contenido académico», §0Natali analiza el estado inicial, la fiabilidad de los registros, sin el cual no es posible realizar un trabajo significativo; §1Fabio explica cómo la clasificación ABC ayuda a identificar los activos que requieren una gestión adecuada; §2Marghiory demuestra por qué una base de datos compartida, que abarca desde niveles básicos hasta avanzados, constituye el primer paso idóneo hacia la digitalización; y §3Franluis presenta la etapa: software basado en la nube, códigos de barras y tecnología RFID.","Asimismo, la sección titulada «Aprendizaje colaborativo» aborda el proceso de trabajo en equipo; «Resultados» resume la respuesta de cada integrante ante el problema; y «Autoría» identifica a los creadores del trabajo."],ILL="<svg viewBox=\"0 0 700 340\" role=\"img\" aria-label=\"Escalera de cuatro subtemas con una caja saltando entre los peldaños\">\n <path d=\"M40 292H660\" stroke=\"#22394b\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <g><path d=\"M180 230L204 216.8V278.8L180 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M80 230L104 216.8H204L180 230Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"80\" y=\"230\" width=\"100\" height=\"62\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"130\" y=\"258\">Subtema 1</text></g><g><path d=\"M315 188L339 174.8V278.8L315 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M215 188L239 174.8H339L315 188Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"215\" y=\"188\" width=\"100\" height=\"104\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"265\" y=\"216\">Subtema 2</text></g><g><path d=\"M450 146L474 132.8V278.8L450 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M350 146L374 132.8H474L450 146Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"350\" y=\"146\" width=\"100\" height=\"146\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"400\" y=\"174\">Subtema 3</text></g><g><path d=\"M585 104L609 90.8V278.8L585 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M485 104L509 90.8H609L585 104Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"485\" y=\"104\" width=\"100\" height=\"188\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"535\" y=\"132\">Subtema 4</text></g>\n <g transform=\"translate(142 224)\"><g class=\"hx\"><g class=\"hy\"><g class=\"hs\" style=\"transform-origin:0 0\"><g><path d=\"M22 -37.8L35.2 -45.1V-7.3L22 0Z\" fill=\"#c4683a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M-22 -37.8L-8.8 -45.1H35.2L22 -37.8Z\" fill=\"#f6b684\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><rect x=\"-22\" y=\"-37.8\" width=\"44\" height=\"37.8\" rx=\"1.5\" fill=\"#e8895a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M-3.5 -37.8l13.2 -7.3h7l-13.2 7.3z\" fill=\"#e9c98d\" opacity=\".9\"/><rect x=\"-3.5\" y=\"-37.8\" width=\"7\" height=\"9.8\" fill=\"#e9c98d\" opacity=\".92\"/><g class=\"bl\" style=\"--bd:0.3s\"><ellipse cx=\"-8.8\" cy=\"-16.6\" rx=\"3.3\" ry=\"4.1\" fill=\"#1a1209\"/><circle cx=\"-9.8\" cy=\"-18\" r=\"1.3\" fill=\"#fff\"/></g><ellipse cx=\"-15.8\" cy=\"-11\" rx=\"3\" ry=\"1.8\" fill=\"#ff8f7a\" opacity=\".5\"/><g class=\"bl\" style=\"--bd:0.3s\"><ellipse cx=\"8.8\" cy=\"-16.6\" rx=\"3.3\" ry=\"4.1\" fill=\"#1a1209\"/><circle cx=\"7.8\" cy=\"-18\" r=\"1.3\" fill=\"#fff\"/></g><ellipse cx=\"15.8\" cy=\"-11\" rx=\"3\" ry=\"1.8\" fill=\"#ff8f7a\" opacity=\".5\"/><path d=\"M-3.5 -7.6q3.5 3.5 7 0\" stroke=\"#1a1209\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/></g></g></g></g></g></svg>";
 var app=document.getElementById('app'),hd=document.getElementById('hd'),bd=document.getElementById('bd'),tx=document.getElementById('tx'),Q=location.search;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var n=0,K=0;
@@ -81,11 +99,35 @@ function counters(){timers.forEach(clearTimeout);timers=[];
    el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
 function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
 function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
+/* ---- pixel-art box on the toggle: waits, grabs the edge and pulls the panel down, then vanishes ---- */
+var kid=document.createElement('div');kid.id='kid';kid.className='sit';
+(function(){var M=['oooooooooooo','ollllttllllo','oaaaattaaaao','oaaaattaaaao','oaaaaaaaaaao','oaaaaaaaaaao','oaaaaddaaaao','oaaaaaaaaaao','oddddddddddo','oooooooooooo','..oo....oo..'],
+ C={o:'#7a3a1c',a:'#e8895a',l:'#f6b684',d:'#c4683a',t:'#e9c98d'},r='<svg viewBox="-2 -6 16 19"><g class="arms"><rect x="-1" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="12" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="-1" y="-6" width="2" height="1" fill="#f6b684"/><rect x="11" y="-6" width="2" height="1" fill="#f6b684"/></g><g class="kb">';
+ M.forEach(function(row,y){for(var x=0;x<12;x++){var c=row[x];if(c!=='.')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+C[c]+'"/>'}});
+ r+='<g class="ey"><rect x="3" y="4" width="2" height="2" fill="#1a1209"/><rect x="7" y="4" width="2" height="2" fill="#1a1209"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="7" y="4" width="1" height="1" fill="#fff"/></g></g></svg>';
+ kid.innerHTML=r})();
+app.appendChild(kid);
+var ver=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rel(el){var a=app.getBoundingClientRect(),b=el.getBoundingClientRect();return{l:b.left-a.left,t:b.top-a.top,w:b.width,h:b.height}}
+function sitPos(){var c=rel(document.querySelector('.chev'));return{x:c.l+c.w/2-24,y:c.t-57+8}}
+function place(x,y,s,o){kid.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s+')';kid.style.opacity=o}
+function kidSit(){var p=sitPos();kid.className='sit';place(p.x,p.y,1,1)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function run(d,f,done){var my=++ver,a=performance.now();(function s(n){if(my!==ver)return;var k=Math.min(1,(n-a)/d);f(k);if(k<1)requestAnimationFrame(s);else if(done)done()})(a)}
+function openAnim(){var st=document.getElementById('stage'),s0=sitPos(),sr=rel(st),hx=sr.l+sr.w-64,hy=sr.t;
+ bd.style.clipPath='inset(0 0 100% 0)';
+ run(300,function(k){kid.className='sit';place(s0.x+(hx-s0.x)*k,s0.y+(hy-s0.y)*k-34*Math.sin(Math.PI*k),1,1)},function(){
+  kid.className='hang';wordsPlay();
+  run(1000,function(k){var p=ease(k);bd.style.clipPath='inset(0 0 '+((1-p)*100).toFixed(1)+'% 0)';place(hx,hy+p*(sr.h-20),1,1)},function(){
+   bd.style.clipPath='';run(220,function(k){place(hx,hy+sr.h-20,1-k,1-k)},function(){kid.style.opacity=0})})})}
+function closeAnim(){var p=sitPos();kid.className='sit';
+ run(420,function(k){var b=1+.25*Math.sin(Math.PI*k);place(p.x,p.y+(1-ease(k))*30,Math.min(1,.2+k*1.2)*b/(b>1.05?1.05:1),k<.15?k/.15:1)},function(){kidSit()})}
 function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
- if(o){fitText();wordsPlay()}else{app.classList.remove('go');illPlay()}}
+ if(o){fitText();if(rm||app.classList.contains('fin')){ver++;bd.style.clipPath='';kid.style.opacity=0;wordsPlay()}else openAnim()}
+ else{app.classList.remove('go');bd.style.clipPath='';illPlay();if(rm||app.classList.contains('fin')){ver++;kidSit()}else closeAnim()}}
 hd.onclick=function(){setOpen(!app.classList.contains('open'))};
-addEventListener('resize',function(){if(app.classList.contains('open'))fitText()});
-build();
+addEventListener('resize',function(){if(app.classList.contains('open'))fitText();else{ver++;kidSit()}});
+build();kidSit();addEventListener('load',function(){if(!app.classList.contains('open')&&!/[?&]end/.test(Q)){ver++;kidSit()}});
 if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
 else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
 else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))illPlay();

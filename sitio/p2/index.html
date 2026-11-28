@@ -4,7 +4,7 @@
 <style>*{margin:0;padding:0;box-sizing:border-box}
 html,body{height:100%;overflow:hidden;background:#0b1620}
 :root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
-#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:22px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
+#app{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
  background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
 #app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
@@ -34,9 +34,21 @@ cite{font-style:normal;color:var(--cite)}
 svg text{font-family:Georgia,serif}
 .cap{fill:var(--mut);font-size:17px;text-anchor:middle}
 .num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
-.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}
+.fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .fin .chev{animation:none!important}
 @media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
+
+/* pixel-art box that waits on the toggle button, grabs the edge and pulls the panel down */
+#kid{position:absolute;left:0;top:0;width:48px;height:57px;pointer-events:none;z-index:6;will-change:transform}
+#kid svg{display:block;width:100%;height:100%;shape-rendering:crispEdges;overflow:visible}
+#kid .arms{display:none}#kid.hang .arms{display:inline}
+#kid .kb{transform-box:fill-box;transform-origin:50% 100%}
+#kid.sit .kb{animation:idle 2.6s ease-in-out infinite}
+@keyframes idle{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.96)}}
+#kid .ey{transform-box:fill-box;transform-origin:50% 50%;animation:kb 3.8s ease-in-out infinite}
+@keyframes kb{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+#kid.hang .kb{animation:sway .5s ease-in-out infinite alternate}
+@keyframes sway{to{transform:rotate(3deg)}}
 
 /* curtain: each sentence slides in as a block with a growing gold bar */
 .sn{display:block;position:relative;padding-left:16px;opacity:0;transform:translateX(-26px)}
@@ -47,11 +59,30 @@ svg text{font-family:Georgia,serif}
 mark{background:linear-gradient(var(--hl),var(--hl)) no-repeat 0 96%/0 2px}
 .go mark{animation:sw .7s ease forwards;animation-delay:calc(var(--k)*1500ms + 900ms)}@keyframes sw{to{background-size:100% 2px}}
 
-.rg{stroke-dashoffset:var(--c)}
-.ip .rg{animation:fillr 2.2s cubic-bezier(.3,.7,.2,1) forwards}@keyframes fillr{to{stroke-dashoffset:var(--o)}}</style></head><body>
+.bl{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
+.open #ill *{animation-play-state:paused!important}
+#ill svg{overflow:visible}
+@keyframes bob{50%{transform:translateY(-1.8px)}}
+.bb{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--bd,0s)}
+.r2{font-size:30px}
+.rg{stroke-dasharray:439.8;stroke-dashoffset:439.8}
+.ip .rg{animation:fillr 1.8s .3s cubic-bezier(.3,.7,.2,1) forwards}
+@keyframes fillr{to{stroke-dashoffset:var(--to)}}
+.arm{animation:throw .6s ease-in-out infinite}
+@keyframes throw{0%,60%,100%{transform:rotate(0)}22%{transform:rotate(-78deg)}38%{transform:rotate(26deg)}}
+.thrower{animation:squash .6s ease-in-out infinite}
+@keyframes squash{0%,100%{transform:scale(1,1)}20%{transform:scale(1.03,.96)}40%{transform:scale(.98,1.03)}}
+.bx2,.by2{opacity:0}
+.bx2{animation:bx 1.8s linear infinite}
+.by2{animation:by 1.8s linear infinite}
+@keyframes bx{0%{transform:translateX(0);opacity:1}100%{transform:translateX(254px);opacity:1}}
+@keyframes by{0%{transform:translateY(0);opacity:1;animation-timing-function:cubic-bezier(.2,.7,.4,1)}45%{transform:translateY(-82px);opacity:1;animation-timing-function:cubic-bezier(.6,0,.8,.4)}98%{transform:translateY(30px);opacity:1}100%{transform:translateY(30px);opacity:0}}
+.hit{animation:hit .6s ease-out infinite;animation-delay:2.07s}
+@keyframes hit{0%{transform:none}10%{transform:translateX(4px) scale(.93,1.06)}35%{transform:translateX(-1px)}60%,100%{transform:none}}</style></head><body>
 <main id="app"><button id="hd" aria-expanded="false" aria-controls="bd"><span>Resumen de la problemática</span><span class="chev" aria-hidden="true"></span></button>
 <div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
-<script>var V=2,TXT=["En el Perú, las micro y pequeñas empresas (MYPE) constituyen el 99,1 % del sector empresarial formal y aportan el 20,2 % al PIB nacional; sin embargo, la mayoría gestiona sus inventarios de manera informal, ya sea mediante pequeños cuadernos de registro, sistemas manuales obsoletos o, simplemente, confiando en la memoria. Esta falta de control genera un [[doble problema]]: un §0[[exceso de inventario]] que inmoviliza capital, e ineficiencias que derivan en la [[pérdida de ventas]] y de clientes.","Por consiguiente, este sitio analiza las causas del desequilibrio y explora diversas soluciones, que van desde aplicaciones de software hasta tecnología RFID."],ILL="<svg viewBox=\"0 0 600 260\" role=\"img\" aria-label=\"99,1 % del sector empresarial formal y 20,2 % del PIB\">\n <g><circle cx=\"170\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"16\"/>\n   <circle class=\"rg\" cx=\"170\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"16\" stroke-linecap=\"round\" transform=\"rotate(-90 170 120)\" stroke-dasharray=\"490.1\" style=\"--c:490.1;--o:4.4\"/>\n   <text class=\"num\" x=\"170\" y=\"134\" data-to=\"99,1\">0</text>\n   <text class=\"cap\" x=\"170\" y=\"238\">sector empresarial formal</text></g><g><circle cx=\"430\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"16\"/>\n   <circle class=\"rg\" cx=\"430\" cy=\"120\" r=\"78\" fill=\"none\" stroke=\"#e8895a\" stroke-width=\"16\" stroke-linecap=\"round\" transform=\"rotate(-90 430 120)\" stroke-dasharray=\"490.1\" style=\"--c:490.1;--o:391.1\"/>\n   <text class=\"num\" x=\"430\" y=\"134\" data-to=\"20,2\">0</text>\n   <text class=\"cap\" x=\"430\" y=\"238\">PIB nacional</text></g></svg>";
+<script>var V=2,TXT=["En el Perú, las micro y pequeñas empresas (MYPE) constituyen el 99,1 % del sector empresarial formal y aportan el 20,2 % al PIB nacional; sin embargo, la mayoría gestiona sus inventarios de manera informal, ya sea mediante pequeños cuadernos de registro, sistemas manuales obsoletos o, simplemente, confiando en la memoria. Esta falta de control genera un [[doble problema]]: un §0[[exceso de inventario]] que inmoviliza capital, e ineficiencias que derivan en la [[pérdida de ventas]] y de clientes.","Por consiguiente, este sitio analiza las causas del desequilibrio y explora diversas soluciones, que van desde aplicaciones de software hasta tecnología RFID."],ILL="<svg viewBox=\"0 0 700 340\" role=\"img\" aria-label=\"99,1 % del sector empresarial formal y 20,2 % del PIB nacional\">\n <defs><radialGradient id=\"sph\" cx=\".35\" cy=\".3\" r=\".8\"><stop offset=\"0\" stop-color=\"#7a8a96\"/><stop offset=\".4\" stop-color=\"#14181c\"/><stop offset=\"1\" stop-color=\"#000\"/></radialGradient></defs>\n <g><circle cx=\"175\" cy=\"108\" r=\"70\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"13\"/>\n   <circle class=\"rg\" cx=\"175\" cy=\"108\" r=\"70\" fill=\"none\" stroke=\"#d2aa6a\" stroke-width=\"13\" stroke-linecap=\"round\" transform=\"rotate(-90 175 108)\" style=\"--to:4\"/>\n   <text class=\"num r2\" x=\"175\" y=\"119\" data-to=\"99,1\" data-suf=\" %\">99,1 %</text>\n   <text class=\"cap\" x=\"175\" y=\"206\">sector empresarial formal</text></g><g><circle cx=\"525\" cy=\"108\" r=\"70\" fill=\"none\" stroke=\"#22394b\" stroke-width=\"13\"/>\n   <circle class=\"rg\" cx=\"525\" cy=\"108\" r=\"70\" fill=\"none\" stroke=\"#e8895a\" stroke-width=\"13\" stroke-linecap=\"round\" transform=\"rotate(-90 525 108)\" style=\"--to:351\"/>\n   <text class=\"num r2\" x=\"525\" y=\"119\" data-to=\"20,2\" data-suf=\" %\">20,2 %</text>\n   <text class=\"cap\" x=\"525\" y=\"206\">PIB nacional</text></g>\n <ellipse cx=\"175\" cy=\"320\" rx=\"72\" ry=\"8\" fill=\"#000\" opacity=\".28\"/><ellipse cx=\"525\" cy=\"320\" rx=\"40\" ry=\"6\" fill=\"#000\" opacity=\".28\"/>\n <g class=\"thrower\" style=\"transform-origin:175px 318px\"><g><path d=\"M223 235.4L251.8 219.6V302.2L223 318Z\" fill=\"#c4683a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M127 235.4L155.8 219.6H251.8L223 235.4Z\" fill=\"#f6b684\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><rect x=\"127\" y=\"235.4\" width=\"96\" height=\"82.6\" rx=\"1.5\" fill=\"#e8895a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M167.3 235.4l28.8 -15.8h15.4l-28.8 15.8z\" fill=\"#e9c98d\" opacity=\".9\"/><rect x=\"167.3\" y=\"235.4\" width=\"15.4\" height=\"21.5\" fill=\"#e9c98d\" opacity=\".92\"/><g class=\"bl\" style=\"--bd:0.4s\"><ellipse cx=\"155.8\" cy=\"281.7\" rx=\"7.2\" ry=\"9\" fill=\"#1a1209\"/><circle cx=\"153.6\" cy=\"278.8\" r=\"2.7\" fill=\"#fff\"/></g><ellipse cx=\"140.4\" cy=\"293.9\" rx=\"6.5\" ry=\"4\" fill=\"#ff8f7a\" opacity=\".5\"/><g class=\"bl\" style=\"--bd:0.4s\"><ellipse cx=\"194.2\" cy=\"281.7\" rx=\"7.2\" ry=\"9\" fill=\"#1a1209\"/><circle cx=\"192\" cy=\"278.8\" r=\"2.7\" fill=\"#fff\"/></g><ellipse cx=\"209.6\" cy=\"293.9\" rx=\"6.5\" ry=\"4\" fill=\"#ff8f7a\" opacity=\".5\"/><path d=\"M167.3 301.5q7.7 7.7 15.4 0\" stroke=\"#1a1209\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/></g>\n  <g class=\"arm\" style=\"transform-origin:238px 284px\"><path d=\"M238 284h26\" stroke=\"#c4683a\" stroke-width=\"12\" stroke-linecap=\"round\"/><circle cx=\"266\" cy=\"284\" r=\"7.5\" fill=\"#e8895a\" stroke=\"#8f4a22\" stroke-width=\"1.4\"/></g></g>\n <g class=\"hit\" style=\"transform-origin:525px 318px\"><g><path d=\"M552 271.6L568.2 262.6V309.1L552 318Z\" fill=\"#85602a\" stroke=\"#56401c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M498 271.6L514.2 262.6H568.2L552 271.6Z\" fill=\"#c29a55\" stroke=\"#56401c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><rect x=\"498\" y=\"271.6\" width=\"54\" height=\"46.4\" rx=\"1.5\" fill=\"#a9803f\" stroke=\"#56401c\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M520.7 271.6l16.2 -8.9h8.6l-16.2 8.9z\" fill=\"#8d7a55\" opacity=\".9\"/><rect x=\"520.7\" y=\"271.6\" width=\"8.6\" height=\"12.1\" fill=\"#8d7a55\" opacity=\".92\"/><path d=\"M510.6 293.9l7.3 7.3M517.8 293.9l-7.3 7.3\" stroke=\"#1a1209\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M532.2 293.9l7.3 7.3M539.4 293.9l-7.3 7.3\" stroke=\"#1a1209\" stroke-width=\"1.6\" stroke-linecap=\"round\"/><path d=\"M520.7 309.6h8.6\" stroke=\"#1a1209\" stroke-width=\"1.6\" stroke-linecap=\"round\"/></g></g>\n <g transform=\"translate(246 256)\"><g class=\"bx2\" style=\"animation-delay:0.3s\"><g class=\"by2\" style=\"animation-delay:0.3s\"><circle r=\"7.5\" fill=\"url(#sph)\"/><circle cx=\"-2.4\" cy=\"-2.6\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g></g><g transform=\"translate(246 256)\"><g class=\"bx2\" style=\"animation-delay:0.9s\"><g class=\"by2\" style=\"animation-delay:0.9s\"><circle r=\"7.5\" fill=\"url(#sph)\"/><circle cx=\"-2.4\" cy=\"-2.6\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g></g><g transform=\"translate(246 256)\"><g class=\"bx2\" style=\"animation-delay:1.5s\"><g class=\"by2\" style=\"animation-delay:1.5s\"><circle r=\"7.5\" fill=\"url(#sph)\"/><circle cx=\"-2.4\" cy=\"-2.6\" r=\"2\" fill=\"#fff\" opacity=\".85\"/></g></g></g></svg>";
 var app=document.getElementById('app'),hd=document.getElementById('hd'),bd=document.getElementById('bd'),tx=document.getElementById('tx'),Q=location.search;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var n=0,K=0;
@@ -83,11 +114,35 @@ function counters(){timers.forEach(clearTimeout);timers=[];
    el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
 function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
 function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
+/* ---- pixel-art box on the toggle: waits, grabs the edge and pulls the panel down, then vanishes ---- */
+var kid=document.createElement('div');kid.id='kid';kid.className='sit';
+(function(){var M=['oooooooooooo','ollllttllllo','oaaaattaaaao','oaaaattaaaao','oaaaaaaaaaao','oaaaaaaaaaao','oaaaaddaaaao','oaaaaaaaaaao','oddddddddddo','oooooooooooo','..oo....oo..'],
+ C={o:'#7a3a1c',a:'#e8895a',l:'#f6b684',d:'#c4683a',t:'#e9c98d'},r='<svg viewBox="-2 -6 16 19"><g class="arms"><rect x="-1" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="12" y="-5" width="1" height="7" fill="#7a3a1c"/><rect x="-1" y="-6" width="2" height="1" fill="#f6b684"/><rect x="11" y="-6" width="2" height="1" fill="#f6b684"/></g><g class="kb">';
+ M.forEach(function(row,y){for(var x=0;x<12;x++){var c=row[x];if(c!=='.')r+='<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="'+C[c]+'"/>'}});
+ r+='<g class="ey"><rect x="3" y="4" width="2" height="2" fill="#1a1209"/><rect x="7" y="4" width="2" height="2" fill="#1a1209"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="7" y="4" width="1" height="1" fill="#fff"/></g></g></svg>';
+ kid.innerHTML=r})();
+app.appendChild(kid);
+var ver=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function rel(el){var a=app.getBoundingClientRect(),b=el.getBoundingClientRect();return{l:b.left-a.left,t:b.top-a.top,w:b.width,h:b.height}}
+function sitPos(){var c=rel(document.querySelector('.chev'));return{x:c.l+c.w/2-24,y:c.t-57+8}}
+function place(x,y,s,o){kid.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s+')';kid.style.opacity=o}
+function kidSit(){var p=sitPos();kid.className='sit';place(p.x,p.y,1,1)}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function run(d,f,done){var my=++ver,a=performance.now();(function s(n){if(my!==ver)return;var k=Math.min(1,(n-a)/d);f(k);if(k<1)requestAnimationFrame(s);else if(done)done()})(a)}
+function openAnim(){var st=document.getElementById('stage'),s0=sitPos(),sr=rel(st),hx=sr.l+sr.w-64,hy=sr.t;
+ bd.style.clipPath='inset(0 0 100% 0)';
+ run(300,function(k){kid.className='sit';place(s0.x+(hx-s0.x)*k,s0.y+(hy-s0.y)*k-34*Math.sin(Math.PI*k),1,1)},function(){
+  kid.className='hang';wordsPlay();
+  run(1000,function(k){var p=ease(k);bd.style.clipPath='inset(0 0 '+((1-p)*100).toFixed(1)+'% 0)';place(hx,hy+p*(sr.h-20),1,1)},function(){
+   bd.style.clipPath='';run(220,function(k){place(hx,hy+sr.h-20,1-k,1-k)},function(){kid.style.opacity=0})})})}
+function closeAnim(){var p=sitPos();kid.className='sit';
+ run(420,function(k){var b=1+.25*Math.sin(Math.PI*k);place(p.x,p.y+(1-ease(k))*30,Math.min(1,.2+k*1.2)*b/(b>1.05?1.05:1),k<.15?k/.15:1)},function(){kidSit()})}
 function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
- if(o){fitText();wordsPlay()}else{app.classList.remove('go');illPlay()}}
+ if(o){fitText();if(rm||app.classList.contains('fin')){ver++;bd.style.clipPath='';kid.style.opacity=0;wordsPlay()}else openAnim()}
+ else{app.classList.remove('go');bd.style.clipPath='';illPlay();if(rm||app.classList.contains('fin')){ver++;kidSit()}else closeAnim()}}
 hd.onclick=function(){setOpen(!app.classList.contains('open'))};
-addEventListener('resize',function(){if(app.classList.contains('open'))fitText()});
-build();
+addEventListener('resize',function(){if(app.classList.contains('open'))fitText();else{ver++;kidSit()}});
+build();kidSit();addEventListener('load',function(){if(!app.classList.contains('open')&&!/[?&]end/.test(Q)){ver++;kidSit()}});
 if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
 else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
 else if(/[?&]now/.test(Q)||!('IntersectionObserver' in window))illPlay();
