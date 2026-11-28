@@ -23,5 +23,6 @@ for (let i = 0; i < 5; i++) {
 <div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
 <script>${RUNTIME.replace('/*CFG*/', cfg)}</script></body></html>`;
   fs.writeFileSync(path.join(dir, 'index.html'), html);
+  for (const [a, b] of [['ill' + v + '.mp4', 'ill.mp4'], ['ill' + v + '.jpg', 'ill.jpg']]) if (fs.existsSync(path.join(__dirname, 'ill', a))) fs.copyFileSync(path.join(__dirname, 'ill', a), path.join(dir, b));
   console.log('p' + v, s.t);
 }

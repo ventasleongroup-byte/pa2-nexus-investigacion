@@ -1,8 +1,8 @@
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#0b1620}
+html,body{height:100%;overflow:hidden;background:#0e1c28}
 :root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
- background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
+ background:linear-gradient(180deg,#132b3d 0,#0e1c28 150px,#0e1c28 100%)}
 #app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
  background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:#fff;text-align:left;font:700 clamp(20px,3.3vw,30px)/1.15 Georgia,serif;transition:background .25s,border-color .25s}
@@ -15,8 +15,7 @@ html,body{height:100%;overflow:hidden;background:#0b1620}
 .open .chev{transform:rotate(180deg);background:#d2aa6a22}
 #stage{position:relative;flex:1;min-height:0;width:100%;max-width:920px;margin:14px auto 0}
 #ill,#bd{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease}
-#ill{display:flex;align-items:center;justify-content:center}
-#ill svg{width:100%;height:100%;max-height:100%}
+#ill{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .open #ill{opacity:0;transform:scale(.96);pointer-events:none}
 #bd{opacity:0;visibility:hidden;overflow-y:auto;padding:6px 6px 6px 4px;scrollbar-width:thin;scrollbar-color:#22394b transparent}
 .open #bd{opacity:1;visibility:visible}
@@ -33,7 +32,6 @@ svg text{font-family:Georgia,serif}
 .num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
 .fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .fin .chev{animation:none!important}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
 
 /* pixel-art box that waits on the toggle button, grabs the edge and pulls the panel down */
 #kid{position:absolute;left:0;top:0;width:48px;height:57px;pointer-events:none;z-index:6;will-change:transform}

@@ -2,10 +2,10 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Arquitectura del sitio · Equipo Nexus</title>
 <style>*{margin:0;padding:0;box-sizing:border-box}
-html,body{height:100%;overflow:hidden;background:#0b1620}
+html,body{height:100%;overflow:hidden;background:#0e1c28}
 :root{--bg:#0b1620;--card:#122433;--line:#22394b;--ink:#ecefe9;--mut:#98a9b5;--gold:#d2aa6a;--hl:#f2b880;--cite:#9ec1d8;--cu:#e8895a;--steel:#7ea2bb}
 #app{position:absolute;inset:0;display:flex;flex-direction:column;padding:64px 5% 20px;color:var(--ink);font-family:Georgia,"Times New Roman",serif;
- background:radial-gradient(120% 90% at 80% 0%,#173247 0%,var(--card) 45%,var(--bg) 100%)}
+ background:linear-gradient(180deg,#132b3d 0,#0e1c28 150px,#0e1c28 100%)}
 #app:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,var(--cu),var(--gold),transparent)}
 #hd{display:flex;align-items:center;justify-content:space-between;gap:16px;width:100%;max-width:920px;margin:0 auto;padding:14px 20px;cursor:pointer;
  background:#ffffff08;border:1px solid var(--line);border-radius:12px;color:#fff;text-align:left;font:700 clamp(20px,3.3vw,30px)/1.15 Georgia,serif;transition:background .25s,border-color .25s}
@@ -18,8 +18,7 @@ html,body{height:100%;overflow:hidden;background:#0b1620}
 .open .chev{transform:rotate(180deg);background:#d2aa6a22}
 #stage{position:relative;flex:1;min-height:0;width:100%;max-width:920px;margin:14px auto 0}
 #ill,#bd{position:absolute;inset:0;transition:opacity .5s ease,transform .5s ease}
-#ill{display:flex;align-items:center;justify-content:center}
-#ill svg{width:100%;height:100%;max-height:100%}
+#ill{display:flex;align-items:center;justify-content:center;overflow:hidden}
 .open #ill{opacity:0;transform:scale(.96);pointer-events:none}
 #bd{opacity:0;visibility:hidden;overflow-y:auto;padding:6px 6px 6px 4px;scrollbar-width:thin;scrollbar-color:#22394b transparent}
 .open #bd{opacity:1;visibility:visible}
@@ -36,7 +35,6 @@ svg text{font-family:Georgia,serif}
 .num{fill:#fff;font-size:38px;font-weight:700;text-anchor:middle}
 .fin *,.fin *:before,.fin *:after{animation-duration:.001s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition:none!important}
 .fin .chev{animation:none!important}
-@media (prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.001s!important;animation-delay:0s!important;transition:none!important}}
 
 /* pixel-art box that waits on the toggle button, grabs the edge and pulls the panel down */
 #kid{position:absolute;left:0;top:0;width:48px;height:57px;pointer-events:none;z-index:6;will-change:transform}
@@ -56,18 +54,16 @@ svg text{font-family:Georgia,serif}
 @keyframes up{to{opacity:1;transform:none}}
 .w.nm{color:var(--gold);font-weight:700}
 
-.bl{transform-box:fill-box;transform-origin:50% 50%;animation:blink 4.2s ease-in-out infinite;animation-delay:var(--bd,0s)}
-@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.08)}}
-.open #ill *{animation-play-state:paused!important}
-#ill svg{overflow:visible}
-@keyframes bob{50%{transform:translateY(-1.8px)}}
-.bb{animation:bob 2.6s ease-in-out infinite;animation-delay:var(--bd,0s)}
-.sub4{fill:#fff;font-size:16px;font-weight:700;text-anchor:middle}
-.hx{animation:hx 10s linear infinite}.hy{animation:hy 10s linear infinite}.hs{animation:hs 10s linear infinite}
-@keyframes hx{0%{transform:translateX(0)}10%{transform:translateX(0)}19%{transform:translateX(135px)}27%{transform:translateX(135px)}36%{transform:translateX(270px)}44%{transform:translateX(270px)}53%{transform:translateX(405px)}72%{transform:translateX(405px)}86%{transform:translateX(0)}100%{transform:translateX(0)}}@keyframes hy{0%,10%{transform:translateY(0);animation-timing-function:cubic-bezier(.2,.7,.4,1)}14.5%{transform:translateY(-90px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}19%{transform:translateY(-42px)}27%{transform:translateY(-42px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}31.5%{transform:translateY(-132px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}36%{transform:translateY(-84px)}44%{transform:translateY(-84px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}48.5%{transform:translateY(-174px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}53%{transform:translateY(-126px)}72%{transform:translateY(-126px);animation-timing-function:cubic-bezier(.2,.7,.4,1)}79%{transform:translateY(-188px);animation-timing-function:cubic-bezier(.6,0,.8,.4)}86%{transform:translateY(0)}100%{transform:translateY(0)}}@keyframes hs{0%{transform:scale(1,1)}8.5%{transform:scale(1.1,.86)}11%{transform:scale(.94,1.08)}19%{transform:scale(1.12,.84)}21%{transform:scale(1,1)}25.5%{transform:scale(1.1,.86)}28%{transform:scale(.94,1.08)}36%{transform:scale(1.12,.84)}38%{transform:scale(1,1)}42.5%{transform:scale(1.1,.86)}45%{transform:scale(.94,1.08)}53%{transform:scale(1.12,.84)}55%{transform:scale(1,1)}70.5%{transform:scale(1.1,.86)}73%{transform:scale(.94,1.08)}86%{transform:scale(1.12,.84)}88%{transform:scale(1,1)}100%{transform:scale(1,1)}}</style></head><body>
+.fr{position:relative;flex:none}
+.iv{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.ov{position:absolute;transform:translate(-50%,-50%);color:#fff;font-family:Georgia,"Times New Roman",serif;text-align:center;white-space:nowrap;line-height:1.15;text-shadow:0 2px 10px #0009}
+.ov.num{font-weight:700}
+.ov.r2{font-size:4.1em}.ov.big{font-size:9.4em;color:#d2aa6a}
+.ov.cp{font-size:2.05em;color:#98a9b5;font-weight:400}
+</style></head><body>
 <main id="app"><button id="hd" aria-expanded="false" aria-controls="bd"><span>Arquitectura del sitio</span><span class="chev" aria-hidden="true"></span></button>
 <div id="stage"><div id="ill" aria-hidden="false"></div><div id="bd"><div id="tx"></div></div></div></main>
-<script>var V=4,TXT=["Esta sección representa una parte del recorrido desde el problema hasta la solución, y abarca cuatro temas que conforman una «[[escala de madurez digital]]» (Figura 2). En el apartado «Contenido académico», §0Natali analiza el estado inicial, la fiabilidad de los registros, sin el cual no es posible realizar un trabajo significativo; §1Fabio explica cómo la clasificación ABC ayuda a identificar los activos que requieren una gestión adecuada; §2Marghiory demuestra por qué una base de datos compartida, que abarca desde niveles básicos hasta avanzados, constituye el primer paso idóneo hacia la digitalización; y §3Franluis presenta la etapa: software basado en la nube, códigos de barras y tecnología RFID.","Asimismo, la sección titulada «Aprendizaje colaborativo» aborda el proceso de trabajo en equipo; «Resultados» resume la respuesta de cada integrante ante el problema; y «Autoría» identifica a los creadores del trabajo."],ILL="<svg viewBox=\"0 0 700 340\" role=\"img\" aria-label=\"Escalera de cuatro subtemas con una caja saltando entre los peldaños\">\n <path d=\"M40 292H660\" stroke=\"#22394b\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n <g><path d=\"M180 230L204 216.8V278.8L180 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M80 230L104 216.8H204L180 230Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"80\" y=\"230\" width=\"100\" height=\"62\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"130\" y=\"258\">Subtema 1</text></g><g><path d=\"M315 188L339 174.8V278.8L315 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M215 188L239 174.8H339L315 188Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"215\" y=\"188\" width=\"100\" height=\"104\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"265\" y=\"216\">Subtema 2</text></g><g><path d=\"M450 146L474 132.8V278.8L450 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M350 146L374 132.8H474L450 146Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"350\" y=\"146\" width=\"100\" height=\"146\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"400\" y=\"174\">Subtema 3</text></g><g><path d=\"M585 104L609 90.8V278.8L585 292Z\" fill=\"#1d3447\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <path d=\"M485 104L509 90.8H609L585 104Z\" fill=\"#3f6079\" stroke=\"#7ea2bb\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/>\n   <rect x=\"485\" y=\"104\" width=\"100\" height=\"188\" fill=\"#2a4458\" stroke=\"#7ea2bb\" stroke-width=\"1.4\"/>\n   <text class=\"sub4\" x=\"535\" y=\"132\">Subtema 4</text></g>\n <g transform=\"translate(142 224)\"><g class=\"hx\"><g class=\"hy\"><g class=\"hs\" style=\"transform-origin:0 0\"><g><path d=\"M22 -37.8L35.2 -45.1V-7.3L22 0Z\" fill=\"#c4683a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M-22 -37.8L-8.8 -45.1H35.2L22 -37.8Z\" fill=\"#f6b684\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><rect x=\"-22\" y=\"-37.8\" width=\"44\" height=\"37.8\" rx=\"1.5\" fill=\"#e8895a\" stroke=\"#8f4a22\" stroke-width=\"1.4\" stroke-linejoin=\"round\"/><path d=\"M-3.5 -37.8l13.2 -7.3h7l-13.2 7.3z\" fill=\"#e9c98d\" opacity=\".9\"/><rect x=\"-3.5\" y=\"-37.8\" width=\"7\" height=\"9.8\" fill=\"#e9c98d\" opacity=\".92\"/><g class=\"bl\" style=\"--bd:0.3s\"><ellipse cx=\"-8.8\" cy=\"-16.6\" rx=\"3.3\" ry=\"4.1\" fill=\"#1a1209\"/><circle cx=\"-9.8\" cy=\"-18\" r=\"1.3\" fill=\"#fff\"/></g><ellipse cx=\"-15.8\" cy=\"-11\" rx=\"3\" ry=\"1.8\" fill=\"#ff8f7a\" opacity=\".5\"/><g class=\"bl\" style=\"--bd:0.3s\"><ellipse cx=\"8.8\" cy=\"-16.6\" rx=\"3.3\" ry=\"4.1\" fill=\"#1a1209\"/><circle cx=\"7.8\" cy=\"-18\" r=\"1.3\" fill=\"#fff\"/></g><ellipse cx=\"15.8\" cy=\"-11\" rx=\"3\" ry=\"1.8\" fill=\"#ff8f7a\" opacity=\".5\"/><path d=\"M-3.5 -7.6q3.5 3.5 7 0\" stroke=\"#1a1209\" stroke-width=\"1.6\" fill=\"none\" stroke-linecap=\"round\"/></g></g></g></g></g></svg>";
+<script>var V=4,TXT=["Esta sección representa una parte del recorrido desde el problema hasta la solución, y abarca cuatro temas que conforman una «[[escala de madurez digital]]» (Figura 2). En el apartado «Contenido académico», §0Natali analiza el estado inicial, la fiabilidad de los registros, sin el cual no es posible realizar un trabajo significativo; §1Fabio explica cómo la clasificación ABC ayuda a identificar los activos que requieren una gestión adecuada; §2Marghiory demuestra por qué una base de datos compartida, que abarca desde niveles básicos hasta avanzados, constituye el primer paso idóneo hacia la digitalización; y §3Franluis presenta la etapa: software basado en la nube, códigos de barras y tecnología RFID.","Asimismo, la sección titulada «Aprendizaje colaborativo» aborda el proceso de trabajo en equipo; «Resultados» resume la respuesta de cada integrante ante el problema; y «Autoría» identifica a los creadores del trabajo."],ILL="<div class=\"fr\"><video class=\"iv\" muted loop playsinline preload=\"auto\" poster=\"ill.jpg\" aria-label=\"Escalera de cuatro subtemas con una caja saltando entre los peldaños\"><source src=\"ill.mp4\" type=\"video/mp4\"></video></div>";
 var app=document.getElementById('app'),hd=document.getElementById('hd'),bd=document.getElementById('bd'),tx=document.getElementById('tx'),Q=location.search;
 function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
 var n=0,K=0;
@@ -86,7 +82,10 @@ function build(){var h='';
   if(V===2){p.replace(/\. /g,'.\u0001').split('\u0001').forEach(function(sn){h+='<span class="sn" style="--k:'+(K++)+'">'+parse(sn)+'</span>'})}
   else h+='<p>'+parse(p)+'</p>'});
  tx.innerHTML=h;
- document.getElementById('ill').innerHTML=ILL}
+ document.getElementById('ill').innerHTML=ILL;fitIll()}
+var AR=788/382;
+function fitIll(){var il=document.getElementById('ill'),fr=il.querySelector('.fr');if(!fr)return;var w=Math.min(il.clientWidth,il.clientHeight*AR);fr.style.width=w+'px';fr.style.height=(w/AR)+'px';fr.style.fontSize=(w/100)+'px'}
+function vids(on){var v=document.querySelector('#ill video');if(!v)return;if(on){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()}
 /* largest text size (22..13 px) that fits the open panel without scrolling */
 function fitText(){var fs=22;app.classList.add('meas');tx.style.setProperty('--fs',fs+'px');
  while(fs>13&&bd.scrollHeight>bd.clientHeight+1){fs--;tx.style.setProperty('--fs',fs+'px')}app.classList.remove('meas')}
@@ -97,7 +96,7 @@ function counters(){timers.forEach(clearTimeout);timers=[];
   el.textContent='0'+(dec?',0':'')+suf;
   timers.push(setTimeout(function(){var a=performance.now();(function f(){var k=Math.min(1,(performance.now()-a)/1800);
    el.textContent=(end*(1-Math.pow(1-k,3))).toFixed(dec).replace('.',',')+suf;if(k<1)requestAnimationFrame(f);else el.textContent=to+suf})()},300))})}
-function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters()}
+function illPlay(){app.classList.remove('ip');void app.offsetWidth;app.classList.add('ip');counters();vids(!app.classList.contains('open'))}
 function wordsPlay(){app.classList.remove('go');void app.offsetWidth;app.classList.add('go')}
 /* ---- pixel-art box on the toggle: waits, grabs the edge and pulls the panel down, then vanishes ---- */
 var kid=document.createElement('div');kid.id='kid';kid.className='sit';
@@ -107,7 +106,7 @@ var kid=document.createElement('div');kid.id='kid';kid.className='sit';
  r+='<g class="ey"><rect x="3" y="4" width="2" height="2" fill="#1a1209"/><rect x="7" y="4" width="2" height="2" fill="#1a1209"/><rect x="3" y="4" width="1" height="1" fill="#fff"/><rect x="7" y="4" width="1" height="1" fill="#fff"/></g></g></svg>';
  kid.innerHTML=r})();
 app.appendChild(kid);
-var ver=0,rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+var ver=0,rm=false;
 function rel(el){var a=app.getBoundingClientRect(),b=el.getBoundingClientRect();return{l:b.left-a.left,t:b.top-a.top,w:b.width,h:b.height}}
 function sitPos(){var c=rel(document.querySelector('.chev'));return{x:c.l+c.w/2-24,y:c.t-57+8}}
 function place(x,y,s,o){kid.style.transform='translate('+x.toFixed(1)+'px,'+y.toFixed(1)+'px) scale('+s+')';kid.style.opacity=o}
@@ -122,11 +121,11 @@ function openAnim(){var st=document.getElementById('stage'),s0=sitPos(),sr=rel(s
    bd.style.clipPath='';run(220,function(k){place(hx,hy+sr.h-20,1-k,1-k)},function(){kid.style.opacity=0})})})}
 function closeAnim(){var p=sitPos();kid.className='sit';
  run(420,function(k){var b=1+.25*Math.sin(Math.PI*k);place(p.x,p.y+(1-ease(k))*30,Math.min(1,.2+k*1.2)*b/(b>1.05?1.05:1),k<.15?k/.15:1)},function(){kidSit()})}
-function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');
+function setOpen(o){app.classList.toggle('open',o);hd.setAttribute('aria-expanded',o?'true':'false');if(o)vids(false);
  if(o){fitText();if(rm||app.classList.contains('fin')){ver++;bd.style.clipPath='';kid.style.opacity=0;wordsPlay()}else openAnim()}
  else{app.classList.remove('go');bd.style.clipPath='';illPlay();if(rm||app.classList.contains('fin')){ver++;kidSit()}else closeAnim()}}
 hd.onclick=function(){setOpen(!app.classList.contains('open'))};
-addEventListener('resize',function(){if(app.classList.contains('open'))fitText();else{ver++;kidSit()}});
+addEventListener('resize',function(){fitIll();if(app.classList.contains('open'))fitText();else{ver++;kidSit()}});
 build();kidSit();addEventListener('load',function(){if(!app.classList.contains('open')&&!/[?&]end/.test(Q)){ver++;kidSit()}});
 if(/[?&]end/.test(Q)){app.classList.add('fin');setOpen(true)}
 else if(/[?&]ill/.test(Q)){app.classList.add('fin');illPlay();document.querySelectorAll('#ill [data-to]').forEach(function(e){e.textContent=e.getAttribute('data-to')+(e.getAttribute('data-suf')||' %')})}
