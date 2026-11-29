@@ -28,7 +28,7 @@ def pyramid(cx, size, rows, mk, glowm, faces, label):
             x = cx + (i - (n - 1) / 2) * size * 1.08
             Box('b%s%d%d' % (label, r, i), size, mk, loc=(x, 0.0, z0 + r * size * 0.86 * 1.02), face=faces)
     # sign: a glowing letter in front of the stack
-    text3d(label, 0.95, (cx, -5.2, 0.55), glowm, extrude=0.06)
+    text3d(label, 0.95, (cx * 0.703, -5.2, 0.55), glowm, extrude=0.06)
 
 pyramid(-4.7, 1.45, 2, 'or', GA, True, 'A')     # few, big, valuable
 pyramid(0.0, 0.95, 3, 'am', GB, False, 'B')     # more, medium
