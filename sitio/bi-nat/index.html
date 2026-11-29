@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Bitácora · Natali · Equipo Nexus</title><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#14202c}
+#st{position:absolute;left:0;top:0;width:1000px;transform-origin:0 0;overflow:hidden;font-family:Georgia,"Times New Roman",serif;color:#fff;background:linear-gradient(135deg,var(--a),var(--b))}
+.orb{position:absolute;border-radius:50%;filter:blur(46px);opacity:.38;animation:drift 14s ease-in-out infinite alternate}
+.o1{width:340px;height:340px;left:-90px;top:-60px;background:var(--c1)}
+.o2{width:300px;height:300px;right:-70px;bottom:-60px;background:var(--c2);animation-delay:-5s}
+.o3{width:220px;height:220px;left:46%;top:30%;background:var(--c3);animation-delay:-9s;opacity:.22}
+@keyframes drift{to{transform:translate(60px,40px) scale(1.15)}}
+.gr{position:absolute;inset:0;background:linear-gradient(#ffffff0b 1px,transparent 1px) 0 0/100% 40px,linear-gradient(90deg,#ffffff0b 1px,transparent 1px) 0 0/40px 100%}
+.rel{position:relative}
+.tag{font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.ttl{font:300 44px/1.1 "Segoe UI",Roboto,Arial,sans-serif;margin-top:6px}
+.lg{font:17px/1.55 Arial,Helvetica,sans-serif;color:#ffffffe6}.lg b{color:#fff}
+.in{opacity:0;transform:translateY(18px)}.go .in{animation:up .8s calc(.2s + var(--i,0)*.25s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{opacity:1;transform:none}}
+
+#st{padding:40px 52px 44px}
+.me{display:flex;align-items:center;gap:20px;margin-bottom:30px}
+.av{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:300 40px "Segoe UI",Arial,sans-serif;background:#ffffff22;border:3px solid var(--k);position:relative}
+.av:after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid var(--k);animation:pr 3s ease-out infinite;opacity:0}
+@keyframes pr{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.7);opacity:0}}
+.me .ttl{font-size:34px;margin-top:4px}
+.tl{position:relative;padding-left:78px}
+.ln2{position:absolute;left:25px;top:24px;bottom:24px;width:3px;background:linear-gradient(var(--k1),var(--k2),var(--k3));transform:scaleY(0);transform-origin:0 0}
+.go .ln2{animation:grow 1.6s .6s ease forwards}@keyframes grow{to{transform:none}}
+.rw{position:relative;margin-bottom:22px}.rw:last-child{margin-bottom:0}
+.ic{position:absolute;left:-78px;top:0;width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 6px #ffffff18}
+.ic svg{width:28px;height:28px}
+.bx{background:#ffffff17;border:1px solid #ffffff30;border-radius:12px;padding:16px 22px 18px;backdrop-filter:blur(3px)}
+.bx h3{font:700 13px Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;margin-bottom:8px}
+.bx p{font-size:20px;line-height:1.6}
+</style></head><body><div id="st" style="--a:#0f2a4a;--b:#2a6f9e;--c1:#4fc3f7;--c2:#ffd54f;--c3:#81c784;--k:#4fc3f7;--k1:#4fc3f7;--k2:#ffd54f;--k3:#81c784"><div class="orb o1"></div><div class="orb o2"></div><div class="orb o3"></div><div class="gr"></div><div class="rel"><div class="me in"><div class="av">N</div><div><div class="tag">Bitácora reflexiva</div><div class="ttl">Natali Daniela Lazo Llamoca</div></div></div>
+<div class="tl"><div class="ln2"></div><div class="rw in" style="--i:1"><div class="ic" style="background:#4fc3f7"><svg viewBox="0 0 24 24"><path d="M5 6h14v9H10l-4 3v-3H5z" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></svg></div><div class="bx"><h3 style="color:#4fc3f7">Cómo nos organizamos</h3><p>Desde el lunes, mis compañeros y yo nos organizamos por chat para acordar el trabajo final y recordarnos las tareas pendientes.</p></div></div><div class="rw in" style="--i:2"><div class="ic" style="background:#ffd54f"><svg viewBox="0 0 24 24"><path d="M12 6v12M6 12h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="bx"><h3 style="color:#ffd54f">Lo positivo</h3><p>Todos mostraron ánimo y separaron tiempo para las reuniones programadas, lo que nos permitió avanzar con constancia; destaco el entusiasmo, la organización, la programación y la creatividad de Franluis León, la experiencia de Fabio Vasquez y el esfuerzo y compromiso de Marghiory.</p></div></div><div class="rw in" style="--i:3"><div class="ic" style="background:#81c784"><svg viewBox="0 0 24 24"><path d="M6 12h12" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/></svg></div><div class="bx"><h3 style="color:#81c784">Lo que costó</h3><p>Coordinar los horarios exigió un esfuerzo extra.</p></div></div></div></div></div><script>var st=document.getElementById('st'),H=document.documentElement;
+function fit(){var h=st.offsetHeight,s=Math.min(innerWidth/1000,innerHeight/h);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-h*s)/2+'px) scale('+s+')'}
+fit();addEventListener('resize',fit);addEventListener('load',function(){fit();document.title='H='+st.offsetHeight});
+if(/[?&]end/.test(location.search)){var z=document.createElement('style');z.textContent='*{animation:none!important;transition:none!important}.in,.chip{opacity:1!important;transform:none!important}.hl{opacity:.9!important}.ln2{transform:none!important}';document.head.appendChild(z);H.className='go'}
+else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)H.className='go'},{threshold:.1}).observe(st)}else H.className='go';</script></body></html>
