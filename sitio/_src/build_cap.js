@@ -74,7 +74,7 @@ W('cap-2/index.html', page('Captura 2 · Reunión', '--a:#12433f;--b:#2c8b7a;--c
 `, `<div class="ring"></div><div class="ring r2"></div>
 <div class="tx"><div class="in"><div class="tag">Captura 2</div><div class="ttl">Nos reunimos</div></div>
 <div class="ps">${[['#ffd54f', 'N', 'Natali Daniela'], ['#4fc3f7', 'F', 'Franluis Eduardo'], ['#ff8a65', 'M', 'Marghiory Maricielo']].map(([c, i, n], k) => `<div class="pl in" style="--i:${k + 1}"><b style="background:${c}">${i}</b>${n}</div>`).join('')}</div>
-<p class="lg in" style="--i:4;margin-top:28px"><b>Captura 2.</b> Reunión de trabajo del grupo en Google Meet, desde el celular. Participan en la captura Natali Daniela, Franluis Eduardo y Marghiory Maricielo, con los emojis de reacción abiertos durante la llamada.</p></div>
+<p class="lg in" style="--i:4;margin-top:28px"><b>Captura 2.</b> Nos reunimos en Google Meet para avanzar con el trabajo del grupo.</p></div>
 <div class="ph in" style="--i:2"><div class="tilt"><div class="dev"><img src="meet.jpg" alt="Reunión de trabajo en Google Meet con Marghiory Maricielo, Natali Daniela y Franluis Eduardo"></div></div></div>`));
 
 // 3) chat
