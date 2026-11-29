@@ -2,37 +2,31 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fabio · Clasificación ABC · Equipo Nexus</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:transparent}
-#st{position:absolute;inset:0;font-family:"Segoe UI Semibold","Segoe UI",Roboto,Arial,sans-serif;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);-webkit-mask-composite:source-in;
- mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect}
-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter 1.6s ease,transform 1.6s ease}
-video::-webkit-media-controls{display:none!important}
-.blur video{filter:blur(4.5px) brightness(.62) saturate(1.15);transform:scale(1.03)}
-.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0e1c2899,#0e1c28dd 90%);opacity:0;transition:opacity 1.6s}
-.blur .shade{opacity:1}
-.base{position:absolute;left:8%;right:8%;bottom:5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,#5fe3ffaa,#5fe3ff22 60%,transparent);opacity:0;transform:scaleX(.2)}
-.blur .base{animation:base 1.4s .9s cubic-bezier(.2,.8,.2,1) forwards}
-@keyframes base{to{opacity:1;transform:none}}
-.ti{position:absolute;left:4%;width:92%;bottom:11%;max-height:80%;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#e6fbff;font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1.08;
- text-shadow:0 0 4px #9fefff,0 0 14px #3fd0f5cc,0 0 34px #1597c1,0 3px 0 #0b5d7a,0 8px 18px #000a;opacity:0;clip-path:inset(100% 0 0 0)}
-.ti span{display:block;max-width:100%}
-.ti:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0e1c2840 0 2px,transparent 2px 4px);pointer-events:none}
-.blur .ti{animation:rise 1.5s 1.2s cubic-bezier(.3,.7,.2,1) forwards,flick 4.5s 3s infinite}
-@keyframes rise{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(8%);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:inset(-20% -5% -20% -5%);transform:none}}
-@keyframes flick{0%,92%,96%,100%{opacity:1}93%{opacity:.8}94%{opacity:1}95%{opacity:.88}}
-.sweep{position:absolute;left:6%;right:6%;height:3px;bottom:11%;background:linear-gradient(90deg,transparent,#c9f6ff,transparent);box-shadow:0 0 14px #5fe3ff;opacity:0}
-.blur .sweep{animation:sweep 1.6s 1.2s ease-in forwards}
-@keyframes sweep{0%{opacity:1;bottom:11%}100%{opacity:0;bottom:55%}}
-.fin .base,.fin .ti,.fin .sweep{animation:none!important}.fin .base{opacity:1;transform:none}.fin .ti{opacity:1;clip-path:none}
-.fin video,.fin .shade{transition:none}
-</style></head><body><div id="st"><video disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" muted loop playsinline preload="auto" poster="ill_holo.jpg" aria-label="Hologramas 3D de control interno: un sello de verificación rodeado de carpetas, documentos, gráfico, monitor y personas"><source src="ill_holo.mp4" type="video/mp4"></video>
-<div class="shade"></div><div class="base"></div><div class="sweep"></div>
-<h1 class="ti"><span id="tt">Clasificación ABC y control de existencias para reducir costos logísticos</span></h1></div>
-<script>var st=document.getElementById('st'),v=st.querySelector('video'),Q=location.search,ti=st.querySelector('.ti'),tt=document.getElementById('tt');
-function fitT(){var W=innerWidth*.92,H=innerHeight*.78,lo=12,hi=200,m;ti.style.fontSize='100px';
- while(hi-lo>1){m=(lo+hi)/2;ti.style.fontSize=m+'px';if(tt.scrollHeight<=H&&tt.scrollWidth<=W)lo=m;else hi=m}ti.style.fontSize=lo+'px'}
+#st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI Semibold","Segoe UI",Roboto,Arial,sans-serif}
+h1{font-weight:700;color:#eafcff;text-align:center;line-height:1.12;letter-spacing:.02em;white-space:nowrap}
+.l{display:block}
+.ch{display:inline-block;opacity:0;white-space:pre;
+ text-shadow:0 0 3px #fff,0 0 10px #8aeaff,0 0 22px #2fc6f2,0 0 46px #1597c1;will-change:transform,opacity,filter}
+.go .ch{animation:mat .95s cubic-bezier(.2,.8,.2,1) forwards,idle var(--t) var(--dl) ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1.1s)}
+/* each letter: scans in from a blurred, stretched ghost, flickers twice, then settles */
+@keyframes mat{0%{opacity:0;filter:blur(12px) brightness(3);transform:translateY(.45em) scaleY(1.7) skewX(-14deg)}
+ 30%{opacity:.95;filter:blur(3px) brightness(2.2);transform:translateY(-.06em) scaleY(1.1) skewX(5deg)}
+ 42%{opacity:.25;filter:blur(0) brightness(1)}52%{opacity:1;filter:brightness(1.8)}64%{opacity:.5}78%{opacity:1;filter:brightness(1.3)}
+ 100%{opacity:1;filter:none;transform:none}}
+@keyframes idle{0%,100%{opacity:1;filter:brightness(1);transform:translateY(0)}
+ 35%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 8px #5fe3ff);transform:translateY(-.025em)}
+ 70%{opacity:.88;filter:brightness(.92);transform:translateY(.015em)}}
+.fin .ch{animation:none!important;opacity:1}
+</style></head><body><div id="st"><h1 aria-label="Clasificación ABC y control de existencias para reducir costos logísticos"><span class="l">Clasificación ABC y control de existencias</span><span class="l">para reducir costos logísticos</span></h1></div>
+<script>var st=document.getElementById('st'),h=st.querySelector('h1'),Q=location.search,seed=11,n=0;
+function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+h.querySelectorAll('.l').forEach(function(l){var t=l.textContent;l.textContent='';l.setAttribute('aria-hidden','true');
+ t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;
+  s.style.setProperty('--d',(n*0.05+rnd()*0.35).toFixed(2)+'s');s.style.setProperty('--t',(2.8+rnd()*2.6).toFixed(2)+'s');s.style.setProperty('--dl','0s');n++;l.appendChild(s)})});
+function fitT(){var W=innerWidth*.94,H=innerHeight*.9,lo=10,hi=260,m;
+ while(hi-lo>1){m=(lo+hi)/2;h.style.fontSize=m+'px';if(h.scrollWidth<=W&&h.offsetHeight<=H)lo=m;else hi=m}h.style.fontSize=lo+'px'}
 fitT();addEventListener('resize',fitT);addEventListener('load',fitT);
-function go(){st.classList.add('blur');}
-if(/[?&]end/.test(Q)){st.classList.add('fin','blur')}
-else if('IntersectionObserver' in window){var on=false;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});if(!on){on=true;setTimeout(go,2200)}}else v.pause()},{threshold:.3}).observe(st)}
-else{v.play();setTimeout(go,2200)}</script></body></html>
+function go(){document.documentElement.className='go'}
+if(/[?&]end/.test(Q)){document.documentElement.className='fin'}
+else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){go()}},{threshold:.3}).observe(st)}
+else go();</script></body></html>
