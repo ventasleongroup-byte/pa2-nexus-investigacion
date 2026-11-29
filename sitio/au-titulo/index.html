@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Autoría · Equipo Nexus</title><style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#24272b}
+#st{position:absolute;left:0;top:0;width:1000px;height:420px;transform-origin:0 0;background:radial-gradient(ellipse at 50% 70%,#34383d,#1d2023 78%);overflow:hidden;font-family:Roboto,"Segoe UI",Arial,sans-serif}
+video{position:absolute;left:0;top:60px;width:1000px;height:360px;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent),linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-composite:intersect;opacity:0;transition:opacity 1.2s .3s}
+.go video{opacity:1}
+h1{position:absolute;left:0;right:0;top:14px;text-align:center;font-weight:300;font-size:118px;line-height:130px;color:#fff;perspective:900px;text-shadow:0 6px 24px #0008}
+.ch{display:inline-block;opacity:0;transform:rotateX(-100deg) translateY(30px);transform-origin:50% 100%}
+.go .ch{animation:flip .9s calc(.5s + var(--i)*.09s) cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes flip{to{opacity:1;transform:none}}
+</style></head><body><div id="st"><video src="aut.mp4" poster="aut.jpg" autoplay muted loop playsinline></video><h1 aria-label="Autoría"><span class="ch" style="--i:0">A</span><span class="ch" style="--i:1">u</span><span class="ch" style="--i:2">t</span><span class="ch" style="--i:3">o</span><span class="ch" style="--i:4">r</span><span class="ch" style="--i:5">í</span><span class="ch" style="--i:6">a</span></h1></div>
+<script>var st=document.getElementById('st'),H=document.documentElement;
+function fit(){var s=Math.min(innerWidth/1000,innerHeight/420);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-420*s)/2+'px) scale('+s+')'}
+fit();addEventListener('resize',fit);
+if(/[?&]end/.test(location.search)){var z=document.createElement('style');z.textContent='*{animation:none!important;transition:none!important}.ch{opacity:1!important;transform:none!important}video{opacity:1!important}';document.head.appendChild(z)}else H.className='go';</script></body></html>

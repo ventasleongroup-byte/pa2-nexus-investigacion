@@ -9,7 +9,7 @@ from PIL import Image
 fr = sorted(glob.glob(os.path.join(d, 'f*.png')))
 w, h = Image.open(fr[0]).size
 w -= w % 2; h -= h % 2
-BG = '0x0e1c28'
+BG = os.environ.get('BG', '0x0e1c28')
 out = os.path.join(root, f'{NAME}.mp4')
 subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-f', 'lavfi', '-i', f'color=c={BG}:s={w}x{h}:r={fps}', '-framerate', fps, '-i', os.path.join(d, 'f%03d.png'),
  '-filter_complex', '[0][1]overlay=0:0:shortest=1,format=yuv420p', '-c:v', 'libx264', '-preset', 'slow', '-crf', '24', '-movflags', '+faststart', '-an', out], check=True)
