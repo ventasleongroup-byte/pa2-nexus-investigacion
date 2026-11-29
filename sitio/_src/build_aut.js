@@ -33,6 +33,8 @@ const MEM = {
   fran: { dir: 'au-fran', name: 'León Sovero, Franluis Eduardo', career: 'Ingeniería de Sistemas', born: 'Jauja, Junín, Perú', ac: '#ffd54f', ac2: '#8a5bb0', ini: 'F',
     photo: 'fran_foto.jpg', vid: 'fran', drive: null,
     webmix: 'https://www.symbaloo.com/shared/AAAABcrgThUAA41_0yiqcw==', webmixImg: 'fran_webmix.jpg' },
+  fab: { dir: 'au-fab', name: 'Vasquez Segura, Fabio', career: 'Ingeniería Industrial', born: null, ac: '#81c784', ac2: '#5a1f2a', ini: 'F',
+    photo: 'fab_foto.png', vid: 'fab', drive: null, webmix: null, webmixImg: null },
   mar: { dir: 'au-mar', name: 'Villegas Márquez, Marghiory Maricielo', career: 'Administración y Gestión del Talento Humano', born: 'Ahuac, Chupaca, Perú', ac: '#ff8a65', ac2: '#2c8b7a', ini: 'M',
     photo: 'mar_foto.jpg', vid: 'mar', drive: null,
     webmix: 'https://www.symbaloo.com/shared/AAAACCgwOB0AA42AhbHJQg==', webmixImg: 'mar_webmix.jpg' },
@@ -49,7 +51,7 @@ const CSS = `
 .pf{position:relative;width:250px;height:250px;border-radius:14px;padding:5px;background:linear-gradient(135deg,var(--ac),var(--a2));box-shadow:0 20px 44px #0009,0 0 40px color-mix(in srgb,var(--ac) 40%,transparent);opacity:0;transform:rotateY(-80deg);transform-origin:0 50%}
 .go .pf{animation:turn 1.1s .3s cubic-bezier(.2,.8,.2,1) forwards,bob 5s 1.6s ease-in-out infinite alternate}
 @keyframes turn{to{opacity:1;transform:rotateY(0)}}@keyframes bob{to{transform:translateY(-8px) rotateY(6deg)}}
-.pf img{display:block;width:100%;height:100%;object-fit:cover;border-radius:10px}
+.pf img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 12%;border-radius:10px}
 .inf{flex:1;min-width:0}
 .tag{font:700 13px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--ac);margin-bottom:14px}
 .fd{margin-bottom:14px;opacity:0;transform:translateX(-22px)}.go .fd{animation:sl .7s calc(.6s + var(--i)*.2s) cubic-bezier(.2,.8,.2,1) forwards}
@@ -71,10 +73,10 @@ for (const [k, m] of Object.entries(MEM)) {
 <div class="inf"><div class="tag">Autoría</div>
 <div class="fd" style="--i:0"><b>Apellidos y nombres</b><span>${m.name}</span></div>
 <div class="fd" style="--i:1"><b>Carrera profesional</b><span>${m.career}</span></div>
-<div class="fd" style="--i:2"><b>Lugar de nacimiento</b><span>${m.born}</span></div>
-<div class="fd" style="--i:3">${m.drive ? `<b>Producción académica</b><a class="btn" href="${m.drive}" target="_blank" rel="noopener">Abrir carpeta de Google Drive ↗</a>` : `<b>Mi PLE en Symbaloo · Producción académica</b><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">Abrir mi PLE ↗</a>`}</div></div>
+${m.born ? `<div class="fd" style="--i:2"><b>Lugar de nacimiento</b><span>${m.born}</span></div>` : ''}
+${m.drive || m.webmix ? `<div class="fd" style="--i:3">${m.drive ? `<b>Producción académica</b><a class="btn" href="${m.drive}" target="_blank" rel="noopener">Abrir carpeta de Google Drive ↗</a>` : `<b>Mi PLE en Symbaloo · Producción académica</b><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">Abrir mi PLE ↗</a>`}</div>` : ''}</div>
 <div class="vd"><video src="${m.vid}.mp4" poster="${m.vid}.jpg" autoplay muted loop playsinline></video></div></div>
-<div class="wm">${m.webmixImg ? `<img src="${m.webmixImg}" alt="Vista previa del Webmix de ${m.name}">` : `<div class="mos" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`}<div><h3>${m.drive ? 'Mi Webmix' : 'Mi PLE en Symbaloo'}</h3><p>${m.drive ? 'Mi espacio de herramientas y recursos virtuales, organizado en Symbaloo.' : 'Mi entorno personal de aprendizaje, con la categoría «Producción académica».'}</p><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">${m.drive ? 'Abrir mi Webmix ↗' : 'Abrir mi PLE ↗'}</a></div></div>`;
+${m.webmix ? `<div class="wm">${m.webmixImg ? `<img src="${m.webmixImg}" alt="Vista previa del Webmix de ${m.name}">` : `<div class="mos" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`}<div><h3>${m.drive ? 'Mi Webmix' : 'Mi PLE en Symbaloo'}</h3><p>${m.drive ? 'Mi espacio de herramientas y recursos virtuales, organizado en Symbaloo.' : 'Mi entorno personal de aprendizaje, con la categoría «Producción académica».'}</p><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">${m.drive ? 'Abrir mi Webmix ↗' : 'Abrir mi PLE ↗'}</a></div></div>` : ''}`;
   W(m.dir + '/index.html', HEAD('Autoría · ' + m.name) + `<style>${CSS}</style></head><body><div id="st" style="--ac:${m.ac};--a2:${m.ac2}">${body}</div>
 <script>var st=document.getElementById('st'),H=document.documentElement;
 function fit(){var h=st.offsetHeight,s=Math.min(innerWidth/1000,innerHeight/h);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-h*s)/2+'px) scale('+s+')'}
