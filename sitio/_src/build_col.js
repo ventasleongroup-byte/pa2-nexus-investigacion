@@ -13,8 +13,8 @@ const M = {
     cards: [
       { slot: 'cal', n: 1, app: 'Google Calendar', imgs: ['nat_cal'], alt: 'Calendario de noviembre de 2026 con la reunión de grupo del sábado 28 y la entrega de PA_4 el domingo 29',
         leg: 'Google Calendar, noviembre de 2026. Se observa la reunión «REUNIÓN DE GRUPO 1» del sábado 28 a las 6 p. m. y la entrega de PA_4 el domingo 29.' },
-      { slot: 'meet', n: 2, app: 'Google Meet', imgs: [], leg: 'Google Meet con las cámaras activadas durante la reunión del grupo.' },
-      { slot: 'chat', n: 3, app: 'Chat del grupo', imgs: [], leg: 'Chat de coordinación del grupo «Grupo 1 Nexus».' },
+      { slot: 'chat', n: 2, app: 'Chat del grupo', imgs: ['nat_chat1', 'nat_chat2'], alt: 'Capturas del chat «Grupo 1 Nexus»',
+        leg: 'Chat «Grupo 1 Nexus». Se abre el trabajo colaborativo (lunes), se comparte el enlace del sitio en construcción (miércoles), se asignan los subtemas y se proponen las fechas del 27, 28 y 29 de noviembre.' },
     ] },
   fran: { dir: 'co-fran', name: 'Franluis León Sovero', first: 'Franluis',
     pal: [['#3a1f5c', '#8a5bb0'], ['#5a2a14', '#d08a3c'], ['#0f3d3a', '#2f9a8a']],
