@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contenido académico · índice · Equipo Nexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#0e1c28}
+#st{position:absolute;left:0;top:0;width:1000px;height:240px;transform-origin:0 0;background:#0e1c28;font-family:Georgia,"Times New Roman",serif;color:#ecefe9}
+#st:before{content:"";position:absolute;left:0;top:0;width:100%;height:3px;background:linear-gradient(90deg,#e8895a,#d2aa6a,transparent)}
+video{position:absolute;left:14px;top:8px;width:300px;height:225px;pointer-events:none;object-fit:cover;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+p{position:absolute;left:336px;top:0;width:640px;height:240px;display:flex;align-items:center;font-size:19px;line-height:1.55}
+p>span.t{display:block}
+.w{display:inline-block;opacity:0;filter:blur(4px);transform:translateY(8px)}
+.go .w{animation:ink .7s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(var(--i)*40ms)}
+@keyframes ink{to{opacity:1;filter:blur(0);transform:none}}
+.nm{color:#d2aa6a;font-weight:700}
+.fin .w{opacity:1;filter:none;transform:none;animation:none!important}
+</style></head><body><div id="st"><video disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" muted loop playsinline preload="auto" poster="ill_idxB.jpg" aria-label="Una caja salta entre los subtemas 3 y 4"><source src="ill_idxB.mp4" type="video/mp4"></video>
+<p><span class="t"><span class="w nm" style="--i:0">Subtema</span> <span class="w nm" style="--i:1">3</span> <span class="w nm" style="--i:2">·</span> <span class="w nm" style="--i:3">Fabio</span> <span class="w" style="--i:4">Clasificación</span> <span class="w" style="--i:5">ABC</span> <span class="w" style="--i:6">y</span> <span class="w" style="--i:7">control</span> <span class="w" style="--i:8">de</span> <span class="w" style="--i:9">existencias</span> <span class="w" style="--i:10">para</span> <span class="w" style="--i:11">reducir</span> <span class="w" style="--i:12">costos</span> <span class="w" style="--i:13">logísticos.</span> <span class="w nm" style="--i:14">Subtema</span> <span class="w nm" style="--i:15">4</span> <span class="w nm" style="--i:16">·</span> <span class="w nm" style="--i:17">Marghiory</span> <span class="w" style="--i:18">Primeros</span> <span class="w" style="--i:19">pasos</span> <span class="w" style="--i:20">digitales</span> <span class="w" style="--i:21">para</span> <span class="w" style="--i:22">una</span> <span class="w" style="--i:23">mype:</span> <span class="w" style="--i:24">hojas</span> <span class="w" style="--i:25">de</span> <span class="w" style="--i:26">cálculo</span> <span class="w" style="--i:27">compartidas</span> <span class="w" style="--i:28">y</span> <span class="w" style="--i:29">niveles</span> <span class="w" style="--i:30">mínimos</span> <span class="w" style="--i:31">y</span> <span class="w" style="--i:32">máximos</span></span></p></div>
+<script>var st=document.getElementById('st'),v=st.querySelector('video'),Q=location.search;function fit(){var s=Math.min(innerWidth/1000,innerHeight/240);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-240*s)/2+'px) scale('+s+')'}fit();addEventListener('resize',fit);
+if(/[?&]end/.test(Q))st.className='fin';
+else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){st.className='go';var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()},{threshold:.3}).observe(st)}
+else{st.className='go';v.play()}</script></body></html>

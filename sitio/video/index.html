@@ -11,9 +11,9 @@ button{position:absolute;z-index:2;font:600 13px "Segoe UI",system-ui,sans-serif
 #rp:hover{opacity:1}
 #pl{inset:0;margin:auto;width:72px;height:72px;font-size:26px;display:none;background:#d2aa6a;color:#0b1620;border:0}
 .sr{position:absolute;left:-9999px}
-</style></head><body>
+video{pointer-events:none}video::-webkit-media-controls{display:none!important}</style></head><body>
 <div class="st">
-<video id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-label="Animación de portada: una caja se abre y aparece el título Gestión de inventarios en MYPES"><source src="../../portada/intro.mp4" type="video/mp4"></video>
+<video disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-label="Animación de portada: una caja se abre y aparece el título Gestión de inventarios en MYPES"><source src="../../portada/intro.mp4" type="video/mp4"></video>
 <h1 class="sr">Gestión de inventarios y herramientas digitales en las micro y pequeñas empresas (MYPES)</h1>
 <button id="pl" aria-label="Reproducir">▶</button>
 </div>

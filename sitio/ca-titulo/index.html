@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contenido académico · Equipo Nexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#0e1c28}
+#st{position:absolute;left:0;top:0;width:1000px;height:220px;transform-origin:0 0;background:linear-gradient(180deg,#132b3d,#0e1c28 70%);perspective:700px;font-family:Georgia,"Times New Roman",serif}
+h1{position:absolute;left:0;top:70px;width:1000px;text-align:center;font-size:58px;line-height:1.1;font-weight:700;letter-spacing:.01em;color:#fff;
+ background:linear-gradient(100deg,#ecefe9 0,#ecefe9 38%,#f2b880 50%,#ecefe9 62%,#ecefe9 100%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:shine 5s ease-in-out infinite}
+@keyframes shine{0%{background-position:100% 0}60%,100%{background-position:-60% 0}}
+.ln{position:absolute;left:50%;top:158px;height:4px;width:300px;margin-left:-150px;border-radius:2px;background:linear-gradient(90deg,transparent,#d2aa6a,transparent);animation:ln 5s ease-in-out infinite}
+@keyframes ln{0%,100%{transform:scaleX(.35);opacity:.6}50%{transform:scaleX(1);opacity:1}}
+.fl{position:absolute;width:var(--s);height:var(--s);animation:fl 5s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-14px)}}
+.cu{position:absolute;inset:0;transform-style:preserve-3d;animation:sp 14s linear infinite}
+@keyframes sp{from{transform:rotateX(-22deg) rotateY(0)}to{transform:rotateX(-22deg) rotateY(360deg)}}
+.cu i{position:absolute;inset:0;border:1.5px solid #8a5222;backface-visibility:hidden;background:repeating-linear-gradient(0deg,#0000 0 5px,#0000001a 5px 6px),#e08a4a}
+.cu .f{transform:translateZ(calc(var(--s)/2))}.cu .b{transform:rotateY(180deg) translateZ(calc(var(--s)/2));background-color:#c4743c}
+.cu .r{transform:rotateY(90deg) translateZ(calc(var(--s)/2));background-color:#cf7d41}.cu .l{transform:rotateY(-90deg) translateZ(calc(var(--s)/2));background-color:#cf7d41}
+.cu .u{transform:rotateX(90deg) translateZ(calc(var(--s)/2));background-color:#f2a56a}.cu .d{transform:rotateX(-90deg) translateZ(calc(var(--s)/2));background-color:#b0642f}
+.cu .f:after,.cu .u:after{content:"";position:absolute;left:41%;width:18%;top:0;bottom:0;background:#efd3a0aa}
+</style></head><body><div id="st"><h1>Contenido académico</h1><div class="ln"></div>
+<div class="fl" style="left:48px;top:52px;--s:54px;animation-delay:0s"><div class="cu" style="animation-duration:14s;animation-delay:0s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div><div class="fl" style="left:122px;top:124px;--s:34px;animation-delay:-1.6s"><div class="cu" style="animation-duration:11s;animation-delay:-1.6s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div><div class="fl" style="left:30px;top:146px;--s:24px;animation-delay:-3s"><div class="cu" style="animation-duration:9s;animation-delay:-3s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div><div class="fl" style="left:898px;top:52px;--s:54px;animation-delay:-2s"><div class="cu" style="animation-duration:13s;animation-delay:-2s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div><div class="fl" style="left:844px;top:124px;--s:34px;animation-delay:-0.6s"><div class="cu" style="animation-duration:10s;animation-delay:-0.6s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div><div class="fl" style="left:946px;top:146px;--s:24px;animation-delay:-3.6s"><div class="cu" style="animation-duration:8s;animation-delay:-3.6s"><i class="f"></i><i class="b"></i><i class="r"></i><i class="l"></i><i class="u"></i><i class="d"></i></div></div>
+</div><script>var st=document.getElementById('st');function fit(){var s=Math.min(innerWidth/1000,innerHeight/220);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-220*s)/2+'px) scale('+s+')'}fit();addEventListener('resize',fit);</script></body></html>

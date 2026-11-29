@@ -2,10 +2,10 @@
 // built from blender_ill/scene*.py. HTML overlays carry only the user's own figures and words (counters, captions).
 const ov = (x, y, cls, txt, extra = '') => `<div class="ov ${cls}" style="left:${x}%;top:${y}%"${extra}>${txt}</div>`;
 const num = (x, y, to, cls) => ov(x, y, 'num ' + cls, to + ' %', ` data-to="${to}" data-suf=" %"`);
-const vid = (n, label) => `<div class="fr"><video class="iv" muted loop playsinline preload="auto" poster="ill.jpg" aria-label="${label}"><source src="ill.mp4" type="video/mp4"></video>`;
+const vid = (n, label) => `<div class="fr"><video class="iv" disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" muted loop playsinline preload="auto" poster="ill.jpg" aria-label="${label}"><source src="ill.mp4" type="video/mp4"></video>`;
 const CSS = `
 .fr{position:relative;flex:none}
-.iv{display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
+.iv{pointer-events:none;display:block;width:100%;height:100%;object-fit:cover;-webkit-mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent),linear-gradient(180deg,transparent,#000 6%,#000 94%,transparent);mask-composite:intersect}
 .ov{position:absolute;transform:translate(-50%,-50%);color:#fff;font-family:Georgia,"Times New Roman",serif;text-align:center;white-space:nowrap;line-height:1.15;text-shadow:0 2px 10px #0009}
 .ov.num{font-weight:700}
 .ov.r2{font-size:4.1em}.ov.big{font-size:9.4em;color:#d2aa6a}

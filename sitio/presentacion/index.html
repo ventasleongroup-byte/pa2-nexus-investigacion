@@ -170,9 +170,9 @@ body.compact .stage,body.compact .bar{opacity:1}
 .ov .n{margin-top:1.2em;font-size:12.5px;color:var(--mut);max-width:70ch;padding:0;text-indent:0}
 .ov button{position:sticky;float:right;top:0;border:1px solid var(--line);border-radius:99px;padding:.3em 1em;background:var(--card)}
 .sr{position:absolute;left:-9999px}
-</style></head><body>
+video{pointer-events:none}video::-webkit-media-controls{display:none!important}</style></head><body>
 <header class="hd" id="hd">
- <div class="vw"><video id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-hidden="true"><source src="../../portada/intro.mp4" type="video/mp4"></video><div class="veil"></div></div>
+ <div class="vw"><video disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" id="v" muted playsinline preload="auto" poster="../../portada/poster.webp" aria-hidden="true"><source src="../../portada/intro.mp4" type="video/mp4"></video><div class="veil"></div></div>
  <h1 class="sr">Gestión de inventarios y herramientas digitales en las micro y pequeñas empresas (MYPES)</h1>
  <div class="brand" id="bd"><b>Gestión de <em>inventarios</em> en MYPES</b><span>Equipo Nexus · Herramientas virtuales para el aprendizaje · 2026-2</span></div>
  <button class="skip" id="sk">Saltar introducción</button>
