@@ -8,7 +8,7 @@ camera((0, -16.5, 2.2), (0, 0, 2.1), 50)
 lights(key=(-4, -7, 8), strength=1000)
 ground()
 XS = [-3.75, -1.25, 1.25, 3.75]; HS = [0.8, 1.5, 2.2, 2.9]; W, D = 2.0, 1.8
-LBL = [['Control interno', 'y confiabilidad', 'de los registros'], ['Herramientas', 'digitales para', 'los inventarios'], ['Clasificación ABC', 'y control de', 'existencias'], ['Primeros pasos', 'digitales para', 'una mype']]
+LBL = [['Control interno', 'y confiabilidad', 'de los registros'], ['Clasificación ABC', 'y control de', 'existencias'], ['Primeros pasos', 'digitales para', 'una mype'], ['Herramientas', 'digitales para', 'los inventarios']]
 for i in range(4):
     prim('cube', 'bar', (XS[i], 0, HS[i] / 2), (W / 2, D / 2, HS[i] / 2), m=M('st'), bevel=0.07)
     for k, ln in enumerate(LBL[i]):
