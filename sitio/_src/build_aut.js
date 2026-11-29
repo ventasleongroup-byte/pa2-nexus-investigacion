@@ -30,6 +30,12 @@ const MEM = {
     photo: 'nat_foto.jpg', vid: 'nat',
     drive: 'https://drive.google.com/drive/folders/1C0XIr_RL7akCILZn1kRU1Mu1hkCHqRSg?usp=sharing',
     webmix: 'https://www.symbaloo.com/shared/AAAABR_pzssAA41_0yjvtQ==', webmixImg: 'webmix.jpg' },
+  fran: { dir: 'au-fran', name: 'León Sovero, Franluis Eduardo', career: 'Ingeniería de Sistemas', born: 'Jauja, Junín, Perú', ac: '#ffd54f', ac2: '#8a5bb0', ini: 'F',
+    photo: 'fran_foto.jpg', vid: 'fran', drive: null,
+    webmix: 'https://www.symbaloo.com/shared/AAAABcrgThUAA41_0yiqcw==', webmixImg: 'fran_webmix.jpg' },
+  mar: { dir: 'au-mar', name: 'Villegas Márquez, Marghiory Maricielo', career: 'Administración y Gestión del Talento Humano', born: 'Ahuac, Chupaca, Perú', ac: '#ff8a65', ac2: '#2c8b7a', ini: 'M',
+    photo: 'mar_foto.jpg', vid: 'mar', drive: null,
+    webmix: 'https://www.symbaloo.com/home/mix/13ePQXQdHO', webmixImg: null },
 };
 const CSS = `
 *{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#0e1c28}
@@ -56,6 +62,7 @@ const CSS = `
 .wm{position:relative;margin-top:26px;display:flex;align-items:center;gap:24px;background:#ffffff14;border:1px solid #ffffff30;border-radius:12px;padding:14px;backdrop-filter:blur(3px);opacity:0;transform:translateY(20px)}
 .go .wm{animation:up .8s 1.7s cubic-bezier(.2,.8,.2,1) forwards}@keyframes up{to{opacity:1;transform:none}}
 .wm img{width:300px;height:157px;object-fit:cover;border-radius:8px;box-shadow:0 8px 20px #0007;flex:none}
+.mos{width:300px;height:157px;flex:none;border-radius:8px;background:#0b1620;padding:8px;display:grid;grid-template-columns:repeat(6,1fr);gap:6px;box-shadow:0 8px 20px #0007}.mos i{border-radius:5px;background:var(--ac);opacity:.25;animation:tile 3.6s calc(var(--i)*.15s) ease-in-out infinite alternate}.mos i:nth-child(3n){background:var(--a2);opacity:.5}@keyframes tile{to{opacity:.95}}
 .wm h3{font:600 26px "Segoe UI",Arial,sans-serif;margin-bottom:6px}.wm p{font:15px/1.5 Arial,sans-serif;color:#ffffffc8;margin-bottom:14px}
 `;
 for (const [k, m] of Object.entries(MEM)) {
@@ -65,16 +72,16 @@ for (const [k, m] of Object.entries(MEM)) {
 <div class="fd" style="--i:0"><b>Apellidos y nombres</b><span>${m.name}</span></div>
 <div class="fd" style="--i:1"><b>Carrera profesional</b><span>${m.career}</span></div>
 <div class="fd" style="--i:2"><b>Lugar de nacimiento</b><span>${m.born}</span></div>
-<div class="fd" style="--i:3"><b>Producción académica</b><a class="btn" href="${m.drive}" target="_blank" rel="noopener">Abrir carpeta de Google Drive ↗</a></div></div>
+<div class="fd" style="--i:3">${m.drive ? `<b>Producción académica</b><a class="btn" href="${m.drive}" target="_blank" rel="noopener">Abrir carpeta de Google Drive ↗</a>` : `<b>Mi PLE en Symbaloo · Producción académica</b><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">Abrir mi PLE ↗</a>`}</div></div>
 <div class="vd"><video src="${m.vid}.mp4" poster="${m.vid}.jpg" autoplay muted loop playsinline></video></div></div>
-<div class="wm"><img src="${m.webmixImg}" alt="Vista previa del Webmix de ${m.name}"><div><h3>Mi Webmix</h3><p>Mi espacio de herramientas y recursos virtuales, organizado en Symbaloo.</p><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">Abrir mi Webmix ↗</a></div></div>`;
+<div class="wm">${m.webmixImg ? `<img src="${m.webmixImg}" alt="Vista previa del Webmix de ${m.name}">` : `<div class="mos" aria-hidden="true">${Array.from({ length: 24 }, (_, i) => `<i style="--i:${i}"></i>`).join('')}</div>`}<div><h3>${m.drive ? 'Mi Webmix' : 'Mi PLE en Symbaloo'}</h3><p>${m.drive ? 'Mi espacio de herramientas y recursos virtuales, organizado en Symbaloo.' : 'Mi entorno personal de aprendizaje, con la categoría «Producción académica».'}</p><a class="btn" href="${m.webmix}" target="_blank" rel="noopener">${m.drive ? 'Abrir mi Webmix ↗' : 'Abrir mi PLE ↗'}</a></div></div>`;
   W(m.dir + '/index.html', HEAD('Autoría · ' + m.name) + `<style>${CSS}</style></head><body><div id="st" style="--ac:${m.ac};--a2:${m.ac2}">${body}</div>
 <script>var st=document.getElementById('st'),H=document.documentElement;
 function fit(){var h=st.offsetHeight,s=Math.min(innerWidth/1000,innerHeight/h);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-h*s)/2+'px) scale('+s+')'}
 fit();addEventListener('resize',fit);addEventListener('load',function(){fit();document.title='H='+st.offsetHeight});
 if(/[?&]end/.test(location.search)){var z=document.createElement('style');z.textContent='*{animation:none!important;transition:none!important}.pf,.fd,.vd,.wm{opacity:1!important;transform:none!important}';document.head.appendChild(z);H.className='go'}
 else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)H.className='go'},{threshold:.1}).observe(st)}else H.className='go';</script></body></html>`);
-  cp(path.join(SRC, m.photo), m.dir + '/' + m.photo); cp(path.join(SRC, m.webmixImg), m.dir + '/' + m.webmixImg);
+  cp(path.join(SRC, m.photo), m.dir + '/' + m.photo); if (m.webmixImg) cp(path.join(SRC, m.webmixImg), m.dir + '/' + m.webmixImg);
   cp(path.join(ILL, m.vid + '.mp4'), m.dir + '/' + m.vid + '.mp4'); cp(path.join(ILL, m.vid + '.jpg'), m.dir + '/' + m.vid + '.jpg');
   console.log(m.dir);
 }
