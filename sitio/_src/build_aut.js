@@ -35,7 +35,7 @@ const MEM = {
     webmix: 'https://www.symbaloo.com/shared/AAAABcrgThUAA41_0yiqcw==', webmixImg: 'fran_webmix.jpg' },
   mar: { dir: 'au-mar', name: 'Villegas Márquez, Marghiory Maricielo', career: 'Administración y Gestión del Talento Humano', born: 'Ahuac, Chupaca, Perú', ac: '#ff8a65', ac2: '#2c8b7a', ini: 'M',
     photo: 'mar_foto.jpg', vid: 'mar', drive: null,
-    webmix: 'https://www.symbaloo.com/home/mix/13ePQXQdHO', webmixImg: null },
+    webmix: 'https://www.symbaloo.com/shared/AAAACCgwOB0AA42AhbHJQg==', webmixImg: 'mar_webmix.jpg' },
 };
 const CSS = `
 *{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:#0e1c28}
