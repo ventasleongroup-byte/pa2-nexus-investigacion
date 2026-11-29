@@ -1,39 +1,37 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Fabio · Clasificación ABC · Equipo Nexus</title>
 <style>
-/* 1000x430 stage scaled to fit; every edge fades out so the page's solid background image shows around it. ?end = final state */
 *{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:transparent}
-#st{position:absolute;left:0;top:0;width:1000px;height:430px;transform-origin:0 0;font-family:"Segoe UI Light","Segoe UI",Roboto,Arial,sans-serif;
- -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);-webkit-mask-composite:source-in;
- mask-image:linear-gradient(90deg,transparent,#000 11%,#000 89%,transparent),linear-gradient(180deg,transparent,#000 12%,#000 88%,transparent);mask-composite:intersect}
-video{position:absolute;inset:0;width:1000px;height:430px;object-fit:cover;pointer-events:none;transition:filter 1.6s ease,transform 1.6s ease}
+#st{position:absolute;inset:0;font-family:"Segoe UI Semibold","Segoe UI",Roboto,Arial,sans-serif;
+ -webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent),linear-gradient(180deg,transparent,#000 11%,#000 89%,transparent);mask-composite:intersect}
+video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;transition:filter 1.6s ease,transform 1.6s ease}
 video::-webkit-media-controls{display:none!important}
-.blur video{filter:blur(4.5px) brightness(.72) saturate(1.15);transform:scale(1.03)}
-.shade{position:absolute;left:0;bottom:0;width:100%;height:62%;background:linear-gradient(180deg,#0e1c2800,#0e1c28cc 70%);opacity:0;transition:opacity 1.6s}
+.blur video{filter:blur(4.5px) brightness(.62) saturate(1.15);transform:scale(1.03)}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,#0e1c2899,#0e1c28dd 90%);opacity:0;transition:opacity 1.6s}
 .blur .shade{opacity:1}
-/* projected hologram: title rises from a glowing base, scanlines + soft flicker */
-.base{position:absolute;left:50%;bottom:40px;width:760px;height:46px;margin-left:-380px;border-radius:50%;background:radial-gradient(closest-side,#5fe3ff88,#5fe3ff22 60%,transparent);opacity:0;transform:scaleX(.2)}
+.base{position:absolute;left:8%;right:8%;bottom:5%;height:11%;border-radius:50%;background:radial-gradient(closest-side,#5fe3ffaa,#5fe3ff22 60%,transparent);opacity:0;transform:scaleX(.2)}
 .blur .base{animation:base 1.4s .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes base{to{opacity:1;transform:none}}
-.beam{position:absolute;left:50%;bottom:62px;width:700px;margin-left:-350px;height:170px;background:linear-gradient(0deg,#5fe3ff30,transparent);clip-path:polygon(8% 100%,92% 100%,100% 0,0 0);opacity:0}
-.blur .beam{animation:beam 1.6s 1s ease forwards}
-@keyframes beam{to{opacity:.55}}
-.ti{position:absolute;left:40px;width:920px;bottom:70px;text-align:center;color:#dffaff;font-size:56px;line-height:1.1;font-weight:300;letter-spacing:.02em;text-wrap:balance;
- text-shadow:0 0 6px #5fe3ffcc,0 0 18px #2bbfe8aa,0 0 42px #1597c1;opacity:0;clip-path:inset(100% 0 0 0)}
-.ti:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0e1c2833 0 2px,transparent 2px 4px);pointer-events:none}
+.ti{position:absolute;left:4%;width:92%;bottom:11%;max-height:80%;display:flex;align-items:flex-end;justify-content:center;text-align:center;color:#e6fbff;font-weight:700;text-transform:uppercase;letter-spacing:.05em;line-height:1.08;
+ text-shadow:0 0 4px #9fefff,0 0 14px #3fd0f5cc,0 0 34px #1597c1,0 3px 0 #0b5d7a,0 8px 18px #000a;opacity:0;clip-path:inset(100% 0 0 0)}
+.ti span{display:block;max-width:100%}
+.ti:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#0e1c2840 0 2px,transparent 2px 4px);pointer-events:none}
 .blur .ti{animation:rise 1.5s 1.2s cubic-bezier(.3,.7,.2,1) forwards,flick 4.5s 3s infinite}
-@keyframes rise{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(26px);filter:blur(5px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:inset(-20% -5% -20% -5%);transform:none}}
-@keyframes flick{0%,92%,96%,100%{opacity:1}93%{opacity:.78}94%{opacity:1}95%{opacity:.86}}
-.sweep{position:absolute;left:60px;width:880px;height:3px;bottom:74px;background:linear-gradient(90deg,transparent,#c9f6ff,transparent);box-shadow:0 0 14px #5fe3ff;opacity:0}
+@keyframes rise{0%{opacity:0;clip-path:inset(100% 0 0 0);transform:translateY(8%);filter:blur(6px)}60%{opacity:1;filter:blur(0)}100%{opacity:1;clip-path:inset(-20% -5% -20% -5%);transform:none}}
+@keyframes flick{0%,92%,96%,100%{opacity:1}93%{opacity:.8}94%{opacity:1}95%{opacity:.88}}
+.sweep{position:absolute;left:6%;right:6%;height:3px;bottom:11%;background:linear-gradient(90deg,transparent,#c9f6ff,transparent);box-shadow:0 0 14px #5fe3ff;opacity:0}
 .blur .sweep{animation:sweep 1.6s 1.2s ease-in forwards}
-@keyframes sweep{0%{opacity:1;bottom:74px}100%{opacity:0;bottom:170px}}
-.fin .base,.fin .beam,.fin .ti,.fin .sweep{animation:none!important}.fin .base{opacity:1;transform:none}.fin .beam{opacity:.55}.fin .ti{opacity:1;clip-path:none}
+@keyframes sweep{0%{opacity:1;bottom:11%}100%{opacity:0;bottom:55%}}
+.fin .base,.fin .ti,.fin .sweep{animation:none!important}.fin .base{opacity:1;transform:none}.fin .ti{opacity:1;clip-path:none}
 .fin video,.fin .shade{transition:none}
 </style></head><body><div id="st"><video disablepictureinpicture disableremoteplayback controlslist="nodownload nofullscreen noremoteplayback" tabindex="-1" muted loop playsinline preload="auto" poster="ill_holo.jpg" aria-label="Hologramas 3D de control interno: un sello de verificación rodeado de carpetas, documentos, gráfico, monitor y personas"><source src="ill_holo.mp4" type="video/mp4"></video>
-<div class="shade"></div><div class="beam"></div><div class="base"></div><div class="sweep"></div>
-<h1 class="ti">Clasificación ABC y control de existencias para reducir costos logísticos</h1></div>
-<script>var st=document.getElementById('st'),v=st.querySelector('video'),Q=location.search;
-function fit(){var s=Math.min(innerWidth/1000,innerHeight/430);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-430*s)/2+'px) scale('+s+')'}fit();addEventListener('resize',fit);
+<div class="shade"></div><div class="base"></div><div class="sweep"></div>
+<h1 class="ti"><span id="tt">Clasificación ABC y control de existencias para reducir costos logísticos</span></h1></div>
+<script>var st=document.getElementById('st'),v=st.querySelector('video'),Q=location.search,ti=st.querySelector('.ti'),tt=document.getElementById('tt');
+function fitT(){var W=innerWidth*.92,H=innerHeight*.78,lo=12,hi=200,m;ti.style.fontSize='100px';
+ while(hi-lo>1){m=(lo+hi)/2;ti.style.fontSize=m+'px';if(tt.scrollHeight<=H&&tt.scrollWidth<=W)lo=m;else hi=m}ti.style.fontSize=lo+'px'}
+fitT();addEventListener('resize',fitT);addEventListener('load',fitT);
 function go(){st.classList.add('blur');}
 if(/[?&]end/.test(Q)){st.classList.add('fin','blur')}
 else if('IntersectionObserver' in window){var on=false;new IntersectionObserver(function(e){if(e[0].isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){});if(!on){on=true;setTimeout(go,2200)}}else v.pause()},{threshold:.3}).observe(st)}
