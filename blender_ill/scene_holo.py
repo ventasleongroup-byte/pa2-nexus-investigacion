@@ -4,6 +4,7 @@ import sys, os, random
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lib import *
 N = 72
+VAR = ARGS[5] if len(ARGS) > 5 else 'A'
 reset(); sc = setup(res=(1000, 430), bg=(0.0, 0.0, 0.0))
 camera((0, -15, 0.2), (0, 0, 0.2), 38)
 sc.cycles.max_bounces = 2; sc.cycles.transparent_max_bounces = 8
@@ -40,10 +41,18 @@ C = empty('C', (0, 0.0, 0.25), root)
 ring(C, 2.0); disc(C, 1.95)
 s1 = empty('s1', (0, 0, 0), C); ticks(s1, 2.25, 72, 0.18); spins.append((s1, 1))
 s2 = empty('s2', (0, 0, 0), C); ticks(s2, 1.62, 12, 0.5, GLOW); spins.append((s2, -1))
-p1 = prim('cube', 'ck', (-0.5, 0, -0.3), (0.13, 0.05, 0.55), parent=C, m=CORE); p1.rotation_euler = (0, -0.75, 0)
-p2 = prim('cube', 'ck', (0.42, 0, 0.12), (0.13, 0.05, 1.05), parent=C, m=CORE); p2.rotation_euler = (0, 0.75, 0)
-for q in (p1, p2):
-    g = prim('cube', 'g', q.location, (q.scale.x * 3, 0.05, q.scale.z * 1.1), parent=C, m=GLOW); g.rotation_euler = q.rotation_euler
+if VAR == 'B':
+    for (cx, cz, r) in ((-0.62, -0.12, 0.5), (0.0, 0.18, 0.72), (0.66, -0.1, 0.52)):
+        prim('uv_sphere', 'cl', (cx, 0, cz), (r, 0.05, r), parent=C, m=CORE, segments=32, ring_count=16)
+        prim('uv_sphere', 'cg', (cx, 0.0, cz), (r * 1.18, 0.05, r * 1.18), parent=C, m=GLOW, segments=32, ring_count=16)
+    prim('cube', 'cb', (0.02, 0, -0.42), (0.95, 0.05, 0.2), parent=C, m=CORE, bevel=0.1)
+    for k in range(3):
+        a = prim('torus', 'wv', (0, 0.1, 0.9), rot=(math.pi / 2, 0, 0), parent=C, m=LINE, major_radius=0.2 + k * 0.17, minor_radius=0.018, major_segments=48, minor_segments=6)
+else:
+    p1 = prim('cube', 'ck', (-0.5, 0, -0.3), (0.13, 0.05, 0.55), parent=C, m=CORE); p1.rotation_euler = (0, -0.75, 0)
+    p2 = prim('cube', 'ck', (0.42, 0, 0.12), (0.13, 0.05, 1.05), parent=C, m=CORE); p2.rotation_euler = (0, 0.75, 0)
+    for q in (p1, p2):
+        g = prim('cube', 'g', q.location, (q.scale.x * 3, 0.05, q.scale.z * 1.1), parent=C, m=GLOW); g.rotation_euler = q.rotation_euler
 
 def sat(x, y, z, r, kind, ph):
     e = empty('sat', (x, y, z), root); e.keyframe_insert('location') if False else None
@@ -66,10 +75,31 @@ def sat(x, y, z, r, kind, ph):
         bar(e, 0, -0.55 * r, 1.2 * r, 0.04 * r, LINE)
     elif kind == 'monitor':
         bar(e, 0, 0.08 * r, 1.1 * r, 0.7 * r, LINE); bar(e, 0, -0.45 * r, 0.14 * r, 0.25 * r, CORE); bar(e, 0, -0.58 * r, 0.5 * r, 0.06 * r, CORE)
+    elif kind == 'barcode':
+        for i, w in enumerate((.07, .12, .05, .14, .06, .1, .05, .13, .07)):
+            bar(e, (-0.55 + i * 0.13) * r, 0, w * r, 0.9 * r, CORE)
+    elif kind == 'sheet':
+        bar(e, 0, 0, 1.15 * r, 0.9 * r, LINE)
+        for i in range(3): bar(e, 0, (0.3 - i * 0.3) * r, 1.15 * r, 0.03 * r, CORE)
+        for i in range(3): bar(e, (-0.3 + i * 0.3) * r, 0, 0.03 * r, 0.9 * r, CORE)
+    elif kind == 'rfid':
+        prim('uv_sphere', 'dot', (-0.35 * r, 0, -0.3 * r), (0.11 * r,) * 3, parent=e, m=CORE)
+        for k in range(3):
+            prim('torus', 'rw', (-0.35 * r, 0, -0.3 * r), rot=(math.pi / 2, 0, 0), parent=e, m=CORE, major_radius=(0.3 + k * 0.28) * r, minor_radius=0.02 * r, major_segments=24, minor_segments=6)
+    elif kind == 'chip':
+        bar(e, 0, 0, 0.7 * r, 0.7 * r, LINE); bar(e, 0, 0, 0.3 * r, 0.3 * r, CORE)
+        for i in range(4):
+            bar(e, (-0.27 + i * 0.18) * r, 0.5 * r, 0.05 * r, 0.18 * r, CORE); bar(e, (-0.27 + i * 0.18) * r, -0.5 * r, 0.05 * r, 0.18 * r, CORE)
+    elif kind == 'scanner':
+        bar(e, 0, 0, 0.55 * r, 0.95 * r, LINE); bar(e, 0, 0.25 * r, 0.4 * r, 0.3 * r, CORE); bar(e, 0, -0.3 * r, 0.3 * r, 0.12 * r, CORE)
     return e, (x, y, z), ph
 
-SATS = [sat(-5.2, 1.2, 1.5, 0.95, 'folders', 0), sat(-5.7, -0.6, -0.4, 0.75, 'person', 1.3), sat(-3.9, 0.4, -1.5, 0.9, 'clip', 2.5),
-        sat(5.0, 1.0, 1.4, 0.9, 'doc', 3.2), sat(5.7, -0.8, -0.3, 0.85, 'chart', 4.4), sat(3.6, 0.3, -1.6, 1.0, 'monitor', 5.6)]
+if VAR == 'B':
+    SATS = [sat(-5.2, 1.2, 1.5, 0.95, 'sheet', 0), sat(-5.7, -0.6, -0.4, 0.8, 'chip', 1.3), sat(-3.9, 0.4, -1.5, 0.9, 'barcode', 2.5),
+            sat(5.0, 1.0, 1.4, 0.9, 'rfid', 3.2), sat(5.7, -0.8, -0.3, 0.85, 'scanner', 4.4), sat(3.6, 0.3, -1.6, 1.0, 'chart', 5.6)]
+else:
+    SATS = [sat(-5.2, 1.2, 1.5, 0.95, 'folders', 0), sat(-5.7, -0.6, -0.4, 0.75, 'person', 1.3), sat(-3.9, 0.4, -1.5, 0.9, 'clip', 2.5),
+            sat(5.0, 1.0, 1.4, 0.9, 'doc', 3.2), sat(5.7, -0.8, -0.3, 0.85, 'chart', 4.4), sat(3.6, 0.3, -1.6, 1.0, 'monitor', 5.6)]
 # connection lines from the centre to each icon
 for e, p, ph in SATS:
     d0 = Vector(p) - Vector((0, 0, 0.25)); a = Vector((0, 0, 0.25)) + d0.normalized() * 2.4; b = Vector(p) - d0.normalized() * 1.0; l = limb(tuple(a), tuple(b), 0.012, LINE, parent=root)

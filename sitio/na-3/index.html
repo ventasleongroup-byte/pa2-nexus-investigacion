@@ -15,9 +15,9 @@
 .w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(3px)}
 .go .w{animation:ink .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--i)*var(--d))}
 @keyframes ink{to{opacity:1;transform:none;filter:none}}
-.rd,.bl{background-repeat:no-repeat;background-position:0 100%;background-size:0 100%;transition:background-size .9s ease;transition-delay:var(--hd,2s)}
-.rd{background-image:linear-gradient(#C628281f,#C628281f)}.bl{background-image:linear-gradient(#1565C020,#1565C020)}
-.go .rd,.go .bl{background-size:100% 100%}
+.rd,.bl{background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .9s ease;transition-delay:var(--hd,2s)}
+.rd{background-image:linear-gradient(#C62828aa,#C62828aa)}.bl{background-image:linear-gradient(#1565C0aa,#1565C0aa)}
+.go .rd,.go .bl{background-size:100% 2px}
 .rf,.ref{font:15px/1.55 Arial,Helvetica,sans-serif;color:#33414f;padding-left:2em;text-indent:-2em;margin-top:16px;word-break:break-word;opacity:0;transform:translateY(10px);transition:opacity .8s var(--rd,2s),transform .8s var(--rd,2s)}
 .ref{font-size:17px;margin-top:0;margin-bottom:14px}
 .go .rf,.go .ref{opacity:1;transform:none}
@@ -67,6 +67,6 @@ var tot=.35+words.length*d+.5;document.querySelectorAll('.rd,.bl').forEach(funct
 document.querySelectorAll('.rf,.ref').forEach(function(e,i){e.style.setProperty('--rd',(tot+.3+i*.2)+'s')});
 function fit(){var h=st.offsetHeight,s=Math.min(innerWidth/1000,innerHeight/h);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-h*s)/2+'px) scale('+s+')'}
 fit();addEventListener('resize',fit);addEventListener('load',function(){fit();document.title='H='+st.offsetHeight});
-if(/[?&]end/.test(Q)){var z=document.createElement('style');z.textContent='*{transition:none!important;animation:none!important}.w,.k,.rf,.ref,.fh,.nt{opacity:1!important;transform:none!important;filter:none!important}.k:after,#st:before{transform:none!important}.rd,.bl{background-size:100% 100%!important}.im img{clip-path:none!important}.nd,.ar{opacity:1!important;transform:none!important}.yt{clip-path:none!important;transform:none!important}.im:after{display:none}';document.head.appendChild(z);H.className='go'}
+if(/[?&]end/.test(Q)){var z=document.createElement('style');z.textContent='*{transition:none!important;animation:none!important}.w,.k,.rf,.ref,.fh,.nt{opacity:1!important;transform:none!important;filter:none!important}.k:after,#st:before{transform:none!important}.rd,.bl{background-size:100% 2px!important}.im img{clip-path:none!important}.nd,.ar{opacity:1!important;transform:none!important}.yt{clip-path:none!important;transform:none!important}.im:after{display:none}';document.head.appendChild(z);H.className='go'}
 else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)H.className='go'},{threshold:.15}).observe(st)}
 else H.className='go';</script></body></html>

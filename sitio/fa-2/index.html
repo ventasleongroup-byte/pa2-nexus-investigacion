@@ -15,13 +15,54 @@
 .w{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(3px)}
 .go .w{animation:ink .55s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.35s + var(--i)*var(--d))}
 @keyframes ink{to{opacity:1;transform:none;filter:none}}
-.rd,.bl{background-repeat:no-repeat;background-position:0 100%;background-size:0 100%;transition:background-size .9s ease;transition-delay:var(--hd,2s)}
-.rd{background-image:linear-gradient(#C628281f,#C628281f)}.bl{background-image:linear-gradient(#1565C020,#1565C020)}
-.go .rd,.go .bl{background-size:100% 100%}
+.rd,.bl{background-repeat:no-repeat;background-position:0 100%;background-size:0 2px;transition:background-size .9s ease;transition-delay:var(--hd,2s)}
+.rd{background-image:linear-gradient(#C62828aa,#C62828aa)}.bl{background-image:linear-gradient(#1565C0aa,#1565C0aa)}
+.go .rd,.go .bl{background-size:100% 2px}
 .rf,.ref{font:15px/1.55 Arial,Helvetica,sans-serif;color:#33414f;padding-left:2em;text-indent:-2em;margin-top:16px;word-break:break-word;opacity:0;transform:translateY(10px);transition:opacity .8s var(--rd,2s),transform .8s var(--rd,2s)}
 .ref{font-size:17px;margin-top:0;margin-bottom:14px}
 .go .rf,.go .ref{opacity:1;transform:none}
 a{color:#0b4f9c}
+.dgw{background:#fff;border:1px solid #cdd5dc;border-radius:6px;padding:14px 16px;box-shadow:0 10px 28px #0f2a4a2e}
+.dgw svg{display:block;width:100%;height:auto}
+.dgw .ax{font:12px Arial,sans-serif;fill:#33414f}.dgw .ax2{font:600 14px Arial,sans-serif;fill:#33414f}
+.dgw .zt{font:700 40px Georgia,serif}.dgw .zs{font:600 12.5px Arial,sans-serif;fill:#33414f;text-anchor:middle}
+.zn,.zl{opacity:0}.cv{stroke-dasharray:1;stroke-dashoffset:1}
+.go .zn{animation:zin .8s ease forwards;animation-delay:calc(.6s + var(--i)*.45s)}
+.go .cv{animation:draw 2s 1s cubic-bezier(.4,.1,.2,1) forwards}
+.go .zl{animation:zin .8s ease forwards;animation-delay:calc(1.4s + var(--i)*.7s)}
+@keyframes zin{to{opacity:1}}@keyframes draw{to{stroke-dashoffset:0}}
+.bq{margin:14px 0 18px 44px;font-size:21px;line-height:1.55;text-align:left}
+.fg.fw{width:680px}.fw .im{width:100%}
+
+.fg.dg{width:640px}
+.dgw{background:#fff;border:1px solid #cdd5dc;border-radius:6px;padding:14px 20px;box-shadow:0 10px 28px #0f2a4a2e}
+.dgw svg{display:block;width:100%;height:auto}
+.dgw .t{font:700 15px "Segoe UI",Arial,sans-serif;fill:#fff}
+.nd,.ar{opacity:0}
+.nd{transform-box:fill-box;transform-origin:50% 60%;transform:scale(.7) translateY(14px)}
+.ar{fill:none;stroke:#ff8a4c;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:1 9;stroke-dashoffset:0}
+.go .nd{animation:npop .6s cubic-bezier(.2,.9,.3,1.25) forwards;animation-delay:calc(.6s + var(--i)*.38s)}
+.go .ar{animation:arin .5s ease forwards;animation-delay:calc(.9s + var(--i)*.38s + .15s)}
+@keyframes npop{to{opacity:1;transform:none}}
+@keyframes arin{to{opacity:1}}
+.go .nd rect:nth-of-type(2){animation:glow 12s ease-in-out infinite;animation-delay:calc(3.4s + var(--i)*2s)}
+@keyframes glow{0%,12%,100%{filter:none}4%,8%{filter:brightness(1.35) drop-shadow(0 0 7px #27a9ec)}}
+
+.fg{width:600px;margin:0 auto}
+.fh{opacity:0;transform:translateY(10px);transition:opacity .7s .5s,transform .7s .5s}.fh b{display:block;font:700 17px Arial,sans-serif}.fh i{display:block;font-size:18px;margin:3px 0 12px;line-height:1.35}
+.im{position:relative;overflow:hidden;border-radius:4px;box-shadow:0 10px 28px #0f2a4a2e;width:509px;max-width:100%}
+.im img{display:block;width:100%;height:auto;clip-path:inset(0 100% 0 0);transform:scale(1.07)}
+.im:after{content:"";position:absolute;top:0;bottom:0;width:60px;left:-80px;background:linear-gradient(90deg,transparent,#ffffffaa,transparent);transform:skewX(-14deg)}
+.go .im img{animation:wipe 1.3s .7s cubic-bezier(.2,.7,.2,1) forwards}
+.go .im:after{animation:shine 1.4s 1.5s ease-in-out forwards}
+@keyframes wipe{to{clip-path:inset(0 0 0 0);transform:scale(1)}}
+@keyframes shine{to{left:110%}}
+.go .fh{opacity:1;transform:none}
+.nt{font:15px/1.5 Arial,Helvetica,sans-serif;color:#33414f;margin-top:12px;word-break:break-word;opacity:0;transform:translateY(10px);transition:opacity .8s 2s,transform .8s 2s}.go .nt{opacity:1;transform:none}
+.fg.vd{width:720px}
+.yt{position:relative;width:720px;height:405px;border-radius:4px;overflow:hidden;background:#000;box-shadow:0 10px 28px #0f2a4a38;clip-path:inset(0 0 100% 0);transform:scale(.96)}.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.go .yt{animation:drop 1.1s .6s cubic-bezier(.2,.7,.2,1) forwards}
+@keyframes drop{to{clip-path:inset(0);transform:none}}
 </style></head><body><div id="st">
 <div class="k">Cita directa</div><p class="v">La gestión de inventarios constituye un aspecto fundamental para el desarrollo de las empresas, ya que permite organizar adecuadamente los recursos, reducir costos innecesarios y garantizar la disponibilidad de productos para satisfacer las necesidades de los clientes. En este sentido, <b class="rd">Rivero Sánchez et al. (2026)</b> sostienen que <b class="bl">“La eficiencia en la gestión de inventarios dentro del contexto global contemporáneo ha dejado de ser una mera función operativa para convertirse en un factor estratégico fundamental que determina la capacidad de supervivencia y crecimiento de las organizaciones”</b> <b class="rd">(p.&nbsp;17)</b>.</p>
 <p class="rf"><b>Referencia:</b> Rivero Sánchez, J., Otoya Zelada, A. M., Evangelista Benites, G. D., Jiménez Chávez, P. M., & Luna Victoria Chávez, C. A. (2026). <i>Costos bajo control: Cómo reducir costos logísticos con una gestión inteligente de inventarios</i>. Religación Press. <a href="https://doi.org/10.46652/ReligacionPress.424" target="_blank" rel="noopener">https://doi.org/10.46652/ReligacionPress.424</a></p></div>
@@ -37,6 +78,6 @@ var tot=.35+words.length*d+.5;document.querySelectorAll('.rd,.bl').forEach(funct
 document.querySelectorAll('.rf,.ref').forEach(function(e,i){e.style.setProperty('--rd',(tot+.3+i*.2)+'s')});
 function fit(){var h=st.offsetHeight,s=Math.min(innerWidth/1000,innerHeight/h);st.style.transform='translate('+(innerWidth-1000*s)/2+'px,'+(innerHeight-h*s)/2+'px) scale('+s+')'}
 fit();addEventListener('resize',fit);addEventListener('load',function(){fit();document.title='H='+st.offsetHeight});
-if(/[?&]end/.test(Q)){var z=document.createElement('style');z.textContent='*{transition:none!important;animation:none!important}.w,.k,.rf,.ref{opacity:1!important;transform:none!important;filter:none!important}.k:after,#st:before{transform:none!important}.rd,.bl{background-size:100% 100%!important}';document.head.appendChild(z);H.className='go'}
+if(/[?&]end/.test(Q)){var z=document.createElement('style');z.textContent='*{transition:none!important;animation:none!important}.w,.k,.rf,.ref,.fh,.nt{opacity:1!important;transform:none!important;filter:none!important}.k:after,#st:before{transform:none!important}.rd,.bl{background-size:100% 2px!important}.im img{clip-path:none!important}.cv{stroke-dashoffset:0!important}.zn,.zl{opacity:1!important}.nd,.ar{opacity:1!important;transform:none!important}.yt{clip-path:none!important;transform:none!important}.im:after{display:none}';document.head.appendChild(z);H.className='go'}
 else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting)H.className='go'},{threshold:.15}).observe(st)}
 else H.className='go';</script></body></html>
