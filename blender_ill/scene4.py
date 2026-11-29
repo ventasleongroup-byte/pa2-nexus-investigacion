@@ -8,9 +8,11 @@ camera((0, -16.5, 2.2), (0, 0, 2.1), 50)
 lights(key=(-4, -7, 8), strength=1000)
 ground()
 XS = [-3.75, -1.25, 1.25, 3.75]; HS = [0.8, 1.5, 2.2, 2.9]; W, D = 2.0, 1.8
+LBL = [['Control interno', 'y confiabilidad', 'de los registros'], ['Herramientas', 'digitales para', 'los inventarios'], ['Clasificación ABC', 'y control de', 'existencias'], ['Primeros pasos', 'digitales para', 'una mype']]
 for i in range(4):
     prim('cube', 'bar', (XS[i], 0, HS[i] / 2), (W / 2, D / 2, HS[i] / 2), m=M('st'), bevel=0.07)
-    text3d('Subtema %d' % (i + 1), 0.3, (XS[i], -D / 2 - 0.012, HS[i] - 0.34), M('paper'), extrude=0.015)
+    for k, ln in enumerate(LBL[i]):
+        text3d(ln, 0.19, (XS[i], -D / 2 - 0.012, HS[i] - 0.2 - k * 0.23), M('paper'), extrude=0.012)
 S = 0.8
 bx = Box('hero', S, 'or', loc=(XS[0], 0.1, HS[0]))
 tops = [Vector((XS[i], 0.1, HS[i])) for i in range(4)]
