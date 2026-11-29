@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Marghiory · Primeros pasos digitales · Equipo Nexus</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}html,body{height:100%;overflow:hidden;background:transparent}
+#st{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:"Segoe UI Semibold","Segoe UI",Roboto,Arial,sans-serif}
+h1{font-weight:700;color:#eafcff;text-align:center;line-height:1.12;letter-spacing:.02em;white-space:nowrap}
+.l{display:block}.l.s{font-size:.56em;font-weight:600;letter-spacing:.04em;margin-top:.3em;color:#e6fbff}
+.ch{display:inline-block;opacity:0;white-space:pre;
+ text-shadow:0 0 3px #fff,0 0 10px #8aeaff,0 0 22px #2fc6f2,0 0 46px #1597c1;will-change:transform,opacity,filter}
+.go .ch{animation:mat .95s cubic-bezier(.2,.8,.2,1) forwards,idle var(--t) var(--dl) ease-in-out infinite;animation-delay:var(--d),calc(var(--d) + 1.1s)}
+/* each letter: scans in from a blurred, stretched ghost, flickers twice, then settles */
+@keyframes mat{0%{opacity:0;filter:blur(12px) brightness(3);transform:translateY(.45em) scaleY(1.7) skewX(-14deg)}
+ 30%{opacity:.95;filter:blur(3px) brightness(2.2);transform:translateY(-.06em) scaleY(1.1) skewX(5deg)}
+ 42%{opacity:.25;filter:blur(0) brightness(1)}52%{opacity:1;filter:brightness(1.8)}64%{opacity:.5}78%{opacity:1;filter:brightness(1.3)}
+ 100%{opacity:1;filter:none;transform:none}}
+@keyframes idle{0%,100%{opacity:1;filter:brightness(1);transform:translateY(0)}
+ 35%{opacity:1;filter:brightness(1.35) drop-shadow(0 0 8px #5fe3ff);transform:translateY(-.025em)}
+ 70%{opacity:.88;filter:brightness(.92);transform:translateY(.015em)}}
+.fin .ch{animation:none!important;opacity:1}
+</style></head><body><div id="st"><h1 aria-label="Primeros pasos digitales para una mype: hojas de cálculo compartidas y niveles mínimos y máximos"><span class="l">Primeros pasos digitales para una mype</span><span class="l s">hojas de cálculo compartidas y niveles mínimos y máximos</span></h1></div>
+<script>var st=document.getElementById('st'),h=st.querySelector('h1'),Q=location.search,seed=11,n=0;
+function rnd(){seed=(seed*9301+49297)%233280;return seed/233280}
+h.querySelectorAll('.l').forEach(function(l){var t=l.textContent;l.textContent='';l.setAttribute('aria-hidden','true');
+ t.split('').forEach(function(c){var s=document.createElement('span');s.className='ch';s.textContent=c;
+  s.style.setProperty('--d',(n*0.05+rnd()*0.35).toFixed(2)+'s');s.style.setProperty('--t',(2.8+rnd()*2.6).toFixed(2)+'s');s.style.setProperty('--dl','0s');n++;l.appendChild(s)})});
+function fitT(){var W=innerWidth*.94,H=innerHeight*.9,lo=10,hi=260,m;
+ while(hi-lo>1){m=(lo+hi)/2;h.style.fontSize=m+'px';if(h.scrollWidth<=W&&h.offsetHeight<=H)lo=m;else hi=m}h.style.fontSize=lo+'px'}
+fitT();addEventListener('resize',fitT);addEventListener('load',fitT);
+function go(){document.documentElement.className='go'}
+if(/[?&]end/.test(Q)){document.documentElement.className='fin'}
+else if('IntersectionObserver' in window){new IntersectionObserver(function(e){if(e[0].isIntersecting){go()}},{threshold:.3}).observe(st)}
+else go();</script></body></html>
